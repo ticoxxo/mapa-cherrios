@@ -1,0 +1,56 @@
+{
+  "year": 1990,
+  "heat": {
+    "scenes": [
+      "1990-05-06",
+      "1990-05-14"
+    ],
+    "n_scenes": 2,
+    "summers": [
+      1990
+    ],
+    "ageb_min": 43.0,
+    "ageb_max": 48.2,
+    "ageb_median": 45.1,
+    "hottest": [
+      {
+        "cvegeo": "2502000010107",
+        "lst": 48.2
+      },
+      {
+        "cvegeo": "250200001008A",
+        "lst": 46.2
+      },
+      {
+        "cvegeo": "2502000010056",
+        "lst": 45.7
+      }
+    ],
+    "platforms": [
+      "landsat-4",
+      "landsat-5"
+    ]
+  },
+  "weather": {
+    "hottest": {
+      "date": "1990-06-25",
+      "tmax": 41.7
+    },
+    "days_40": 3,
+    "n_days": 365
+  },
+  "green": {
+    "window": [
+      "1990-01-01",
+      "1990-12-31"
+    ],
+    "scenes_now": [
+      "1990-04-20 landsat-5",
+      "1990-05-06 landsat-5",
+      "1990-05-14 landsat-4"
+    ],
+    "source": "Landsat",
+    "city_ndvi": 0.195,
+    "city_p_green": 7.7
+  }
+}

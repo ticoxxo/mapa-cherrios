@@ -1,23 +1,6 @@
 import { useState } from 'react'
 import type { CoreData } from '../data'
-import { ERAS, type Era } from '../era'
 import { fmt, shortName, t } from '../i18n'
-
-/** Época: today's municipio, or "Antes de ser Municipio" (2020, part of Guasave). Sits next to the style switch. */
-export function EraToggle({ era, setEra }: { era: Era; setEra: (e: Era) => void }) {
-  return (
-    <div className="skin-toggle era-toggle" role="group" aria-label={t('era_label')} title={t('era_label')}>
-      {ERAS.map(e => (
-        <button key={e} className={`era-opt${era === e ? ' on' : ''}`} aria-pressed={era === e}
-          aria-label={t(e === 'antes' ? 'era_antes' : 'era_municipio')}
-          title={t(e === 'antes' ? 'era_antes_hint' : 'era_municipio_hint')} onClick={() => setEra(e)}>
-          <span className="era-long">{t(e === 'antes' ? 'era_antes' : 'era_municipio')}</span>
-          <span className="era-short" aria-hidden="true">{e === 'antes' ? 'Antes (2020)' : 'Hoy'}</span>
-        </button>
-      ))}
-    </div>
-  )
-}
 
 /** In the 2020 view, this card takes La Gaceta's place (La Gaceta is about this week, not 2020). */
 export function EraNote({ data }: { data: CoreData }) {

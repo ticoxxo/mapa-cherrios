@@ -42,6 +42,7 @@ export function ProvincePanel({ data, ageb: a, realm: r, skin, onClose }: { data
   const rank = a.dens == null ? null : Math.min(1, b.filter(x => a.dens! >= x).length / b.length)
   const pct = (x: number | null, of: number | null) => (x != null && of ? (100 * x) / of : null)
   const src = data.manifest.sources
+  const pastY = data.view === 'municipio' || data.view === 'historia' ? data.year : null
   const atlas = skin === 'atlas'
   const plain = skin === 'sencillo'
   const L = realmLabel(r, skin)
@@ -139,14 +140,14 @@ export function ProvincePanel({ data, ageb: a, realm: r, skin, onClose }: { data
             ) : (
               <>
                 <p className="fauna-line">
-                  Hoy: <b>{GREEN_PLAIN[greenClass(data.stats, a.ndvi) ?? 0]}</b>.
+                  {pastY ? `En ${pastY}:` : 'Hoy:'} <b>{GREEN_PLAIN[greenClass(data.stats, a.ndvi) ?? 0]}</b>.
                   {a.ndvi_ago != null && Math.abs(a.ndvi / a.ndvi_ago - 1) >= 0.03 && (
                     <> {a.ndvi > a.ndvi_ago ? 'Más' : 'Menos'} verde que hace un año ({a.ndvi > a.ndvi_ago ? '+' : '−'}{fmt(Math.abs(100 * (a.ndvi / a.ndvi_ago - 1)))}%).</>
                   )}
                 </p>
-                <Bar label="Se ve verde hoy" value={a.p_green ?? null} color="#5a8a4d" />
-                <Bar label="Con árboles (2021)" value={a.p_tree ?? null} color="#2f6a3c" />
-                <p className="wealth-note">Medido desde satélite. Los árboles salen del mapa ESA WorldCover 2021; no es un conteo de árboles.</p>
+                <Bar label={pastY ? `Se veía verde en ${pastY}` : 'Se ve verde hoy'} value={a.p_green ?? null} color="#5a8a4d" />
+                {!pastY && <Bar label="Con árboles (2021)" value={a.p_tree ?? null} color="#2f6a3c" />}
+                <p className="wealth-note">{pastY ? `Medido desde satélite: lo típico de todo ${pastY}.` : 'Medido desde satélite. Los árboles salen del mapa ESA WorldCover 2021; no es un conteo de árboles.'}</p>
               </>
             )}
           </>
@@ -159,7 +160,7 @@ export function ProvincePanel({ data, ageb: a, realm: r, skin, onClose }: { data
               <p className="legend-note">{t('no_data')}</p>
             ) : (
               <>
-                <p className="fauna-line">En verano, el suelo de este barrio llega a <b>{fmt(a.lst)} °C</b> a media mañana.</p>
+                <p className="fauna-line">En verano{pastY ? ` de ${pastY}` : ''}, el suelo de este barrio {pastY ? 'llegaba' : 'llega'} a <b>{fmt(a.lst)} °C</b> a media mañana.</p>
                 <Bar label="Más caliente que" value={heatRank} color="#b03426" />
                 <p className="wealth-note">Es más caliente que {fmt(heatRank)} de cada 100 barrios. Es la temperatura del suelo y los techos, no del aire.</p>
               </>
@@ -234,10 +235,10 @@ export function ProvincePanel({ data, ageb: a, realm: r, skin, onClose }: { data
         {a.w_n == null ? (
           <p className="legend-note">{t('unavailable')}</p>
         ) : a.w_n === 0 ? (
-          <p className="legend-note">Nadie ha reportado animales en este barrio todavía. ¡Puedes ser el primero con la app iNaturalist!</p>
+          <p className="legend-note">{pastY ? `Nadie reportó animales en este barrio en ${pastY}.` : 'Nadie ha reportado animales en este barrio todavía. ¡Puedes ser el primero con la app iNaturalist!'}</p>
         ) : (
           <>
-            <p className="fauna-line"><b>{fmt(a.w_n)}</b> {a.w_n === 1 ? 'animal reportado' : 'animales reportados'}, de <b>{fmt(a.w_sp)}</b> {a.w_sp === 1 ? 'especie' : 'especies distintas'}.</p>
+            <p className="fauna-line"><b>{fmt(a.w_n)}</b> {a.w_n === 1 ? 'animal reportado' : 'animales reportados'}{pastY ? ` en ${pastY}` : ''}, de <b>{fmt(a.w_sp)}</b> {a.w_sp === 1 ? 'especie' : 'especies distintas'}.</p>
             <div className="fauna-groups">
               {GROUPS.filter(g => (a[`w_${g}` as const] ?? 0) > 0).map(g => (
                 <span key={g} className="fauna-group" title={GROUP_INFO[g].name}>

@@ -256,6 +256,8 @@ export function MapView({ data, mode, skin, wealthPrimary, selected, onHover, on
       const wide = window.innerWidth > 900
       map.fitBounds(city, { padding: { top: 70, bottom: 110, left: wide ? 60 : 10, right: wide ? 60 : 10 }, duration: 0 })
 
+      if (data.view === 'historia') addPopCircles()
+
       updateZoomClasses()
       applyWeights()
       applySkin() // in case the skin changed while the map was loading
@@ -265,6 +267,56 @@ export function MapView({ data, mode, skin, wealthPrimary, selected, onHover, on
       if (modeRef.current === 'water') loadWater()
       if (modeRef.current === 'campo') loadCampo()
     })
+
+    // historia: one circle per locality with that census' population, where the town is (centre of its 2020 zones)
+    const popMarkers: maplibregl.Marker[] = []
+    async function addPopCircles() {
+      const census = data.index?.population.years[String(data.year)]
+      if (!census) return
+      const r = await fetch(dataUrl('antes/agebs.geojson')).catch(() => null)
+      const z: GeoJSON.FeatureCollection | null = r && r.ok ? await r.json().catch(() => null) : null
+      if (!z || mapRef.current !== map) return
+      const centre = (loc: string): [number, number] | null => {
+        let x = 0, y = 0, n = 0
+        for (const f of z.features) {
+          if ((f.properties as Ageb).loc !== loc) continue
+          const g = f.geometry as GeoJSON.Polygon | GeoJSON.MultiPolygon
+          for (const poly of g.type === 'Polygon' ? [g.coordinates] : g.coordinates) for (const c of poly[0]) { x += c[0]; y += c[1]; n++ }
+        }
+        return n ? [x / n, y / n] : null
+      }
+      const loc2020 = data.index!.population.loc2020
+      const features: GeoJSON.Feature[] = []
+      for (const row of census.rows) {
+        const c = row.total != null ? centre(loc2020[row.place]) : null
+        if (c) features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: c }, properties: { t: row.total, n: row.name, l: (row.total as number).toLocaleString('es-MX') } })
+      }
+      map.addSource('pop-circles', { type: 'geojson', data: { type: 'FeatureCollection', features } })
+      // area ∝ population (radius ∝ √people), the same scale for every year so years compare
+      const rad = (k: number) => ['*', k, ['sqrt', ['get', 't']]]
+      map.addLayer({
+        id: 'pop-circles', type: 'circle', source: 'pop-circles',
+        paint: {
+          'circle-color': '#8f3e31', 'circle-opacity': 0.55, 'circle-stroke-color': PALETTES[skinRef.current].ink, 'circle-stroke-width': 1.5,
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, rad(0.12), 13, rad(0.3), 16, rad(0.6)] as never,
+        },
+      })
+      // labels as HTML markers (the base style has no font glyphs)
+      for (const f of features) {
+        const p = f.properties as { l: string; n: string }
+        const div = document.createElement('div')
+        div.className = 'pop-label'
+        div.innerHTML = `<b>${escapeHtml(p.l)}</b><span>${escapeHtml(p.n)}</span>`
+        popMarkers.push(new maplibregl.Marker({ element: div, anchor: 'center' }).setLngLat((f.geometry as GeoJSON.Point).coordinates as [number, number]).addTo(map))
+      }
+      showPop()
+    }
+    mapFns.current.showPop = showPop
+    function showPop() {
+      const v = modeRef.current === 'realm' ? 'visible' : 'none'
+      if (map.getLayer('pop-circles')) map.setLayoutProperty('pop-circles', 'visibility', v)
+      for (const m of popMarkers) m.getElement().classList.toggle('hidden', v === 'none')
+    }
 
     // lazy layers for the "block" tier
     let lazyLoaded = false
@@ -344,7 +396,7 @@ export function MapView({ data, mode, skin, wealthPrimary, selected, onHover, on
     async function loadWater() {
       if (waterState !== 'none' || !map.getLayer('fill-realm') || !data.stats.water?.rights) return
       waterState = 'loading'
-      const r = await fetch(dataUrl('water.json')).catch(() => null)
+      const r = await fetch(dataUrl(data.ydir + 'water.json')).catch(() => null)
       const raw: { uses: WaterUse[]; aquifers: string[]; rows: [number, number, 0 | 1, number, number, number, string, string, 0 | 1][] } | null =
         r && r.ok ? await r.json().catch(() => null) : null
       if (!raw || mapRef.current !== map) {
@@ -384,7 +436,7 @@ export function MapView({ data, mode, skin, wealthPrimary, selected, onHover, on
     async function loadWork() {
       if (workState !== 'none' || !map.getLayer('fill-realm') || !data.stats.work) return
       workState = 'loading'
-      const r = await fetch(dataUrl('work.json')).catch(() => null)
+      const r = await fetch(dataUrl(data.ydir + 'work.json')).catch(() => null)
       const raw: { groups: WorkGroup[]; rows: [number, number, number, number, string, string, string][]; acts: Record<string, string> } | null =
         r && r.ok ? await r.json().catch(() => null) : null
       if (!raw || mapRef.current !== map) {
@@ -423,7 +475,7 @@ export function MapView({ data, mode, skin, wealthPrimary, selected, onHover, on
     // cartoon trees are fetched the first time Verde is opened
     let treesState: 'none' | 'loading' | 'ready' = 'none'
     async function loadTrees() {
-      if (treesState !== 'none' || !map.getLayer('fill-realm') || !data.stats.green) return
+      if (treesState !== 'none' || !map.getLayer('fill-realm') || !data.stats.green?.n_trees) return  // trees: today only
       treesState = 'loading'
       await addTreeImage(map)
       if (mapRef.current !== map) return
@@ -447,10 +499,16 @@ export function MapView({ data, mode, skin, wealthPrimary, selected, onHover, on
       if (wildState.current !== 'none' || !map.getLayer('fill-realm')) return
       wildState.current = 'loading'
       const r = await fetch(dataUrl('wildlife.geojson')).catch(() => null)
-      const fc: GeoJSON.FeatureCollection | null = r && r.ok ? await r.json().catch(() => null) : null
-      if (!fc || mapRef.current !== map) {
+      const all: GeoJSON.FeatureCollection | null = r && r.ok ? await r.json().catch(() => null) : null
+      if (!all || mapRef.current !== map) {
         wildState.current = 'none'
         return
+      }
+      // a past year: only the animals seen that year, and nothing "new this week"
+      const fc: GeoJSON.FeatureCollection = data.view === 'hoy' ? all : {
+        ...all,
+        features: all.features.filter(f => String((f.properties as Sighting).d ?? '').startsWith(String(data.year)))
+          .map(f => ({ ...f, properties: { ...f.properties, w: 0 } })),
       }
       await addCritterImages(map)
       map.addSource('wildlife', { type: 'geojson', data: fc })
@@ -603,7 +661,7 @@ export function MapView({ data, mode, skin, wealthPrimary, selected, onHover, on
   }, [data])
 
   // ---------- fauna visibility & group filter ----------
-  const mapFns = useRef<{ loadWildlife?: () => void; loadTrees?: () => void; loadWork?: () => void; loadWater?: () => void; loadCampo?: () => void }>({})
+  const mapFns = useRef<{ showPop?: () => void; loadWildlife?: () => void; loadTrees?: () => void; loadWork?: () => void; loadWater?: () => void; loadCampo?: () => void }>({})
   const bizActs = useRef<Record<string, string>>({})
   function showWork() {
     const map = mapRef.current
@@ -646,6 +704,7 @@ export function MapView({ data, mode, skin, wealthPrimary, selected, onHover, on
     for (const { m, g } of liveMarkers.current) m.getElement().classList.toggle('hidden', !on || !groupsRef.current.has(g))
   }
   useEffect(() => {
+    mapFns.current.showPop?.()
     for (const m of heatMarkers.current) m.getElement().classList.toggle('hidden', mode !== 'heat')
     if (mode === 'green') mapFns.current.loadTrees?.()
     const map = mapRef.current

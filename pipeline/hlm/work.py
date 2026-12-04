@@ -146,3 +146,117 @@ def build_work(manifest: Manifest, agebs: list[dict]) -> dict:
             "groups": dict(groups), "sizes": [sizes[i] for i in range(len(SIZES))],
             "new_year": {"year": year, "total": sum(new_year.values()), "groups": dict(new_year)},
             "n_big": len(biggest), "jobs_mid": JOBS_MID}
+
+
+# ---------------------------------------------------------------- timeline (past years)
+HIST_URL = "https://www.inegi.org.mx/contenidos/masiva/denue/{y}_{m:02d}/denue_{ent}_{m:02d}{yy:02d}_csv.zip"
+
+
+def _exists(url: str) -> bool:
+    import urllib.request
+    from .common import UA
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Range": "bytes=0-3"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.read(4)[:2] == b"PK"  # a zip, not an HTML error page
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def _edition_of_year(year: int) -> tuple[str, str] | None:
+    """(url, 'YYYY-MM') of the last DENUE edition INEGI published in `year`, probing its archive months."""
+    import json
+    from .common import CACHE
+    cache = CACHE / "denue_editions.json"
+    known = json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else {}
+    if str(year) in known:
+        return tuple(known[str(year)]) if known[str(year)] else None
+    found = None
+    for m in range(12, 0, -1):
+        url = HIST_URL.format(y=year, m=m, ent=ENT, yy=year % 100)
+        if _exists(url):
+            found = (url, f"{year}-{m:02d}")
+            break
+    known[str(year)] = list(found) if found else None
+    CACHE.mkdir(parents=True, exist_ok=True)
+    cache.write_text(json.dumps(known), encoding="utf-8")
+    return found
+
+
+def build_year(manifest: Manifest, agebs: list[dict], area, year: int, out_dir) -> tuple[dict, dict]:
+    """Timeline: businesses in the last DENUE edition of `year`. Editions before 2021 file the town under Guasave /
+    Ahome, so businesses are kept by the 2025 municipio outline and placed in zones by their coordinates."""
+    from shapely import STRtree
+    from shapely.geometry import Point
+    from shapely.prepared import prep
+    ed = _edition_of_year(year)
+    if not ed:
+        return {}, {}
+    url, edition = ed
+    try:
+        z = zipfile.ZipFile(fetch(url, f"denue_{ENT}_{edition}_csv.zip", max_age_days=3650, timeout=900))
+        csv_name = next(n for n in z.namelist() if n.lower().endswith(".csv") and "denue" in n.lower()
+                        and "diccionario" not in n.lower())
+    except (SourceUnavailable, StopIteration, zipfile.BadZipFile) as e:
+        print(f"  ! DENUE {edition}: {e}")
+        return {}, {}
+    rows = csv.DictReader(io.TextIOWrapper(z.open(csv_name), encoding="latin-1", newline=""))
+    inside = prep(area)
+    tree = STRtree([a["geom"] for a in agebs])
+    acc: dict[str, dict] = defaultdict(lambda: {"n": 0, "emp": 0, "big": 0, "g": Counter(), "top": None})
+    feats, acts, groups, sizes, total = [], {}, Counter(), Counter(), 0
+    for raw in rows:
+        r = {(k or "").strip().upper(): (v or "") for k, v in raw.items()}
+        if r.get("CVE_ENT", ENT).strip().zfill(2) != ENT:
+            continue
+        try:
+            lat, lon = float(r["LATITUD"]), float(r["LONGITUD"])
+        except (KeyError, ValueError):
+            continue  # without coordinates it cannot be told whether it is inside today's municipio
+        if not inside.contains(Point(lon, lat)):
+            continue
+        s = _size(r.get("PER_OCU", ""))
+        code = r.get("CODIGO_ACT", "").strip()
+        g = GROUP_OF.get(code[:2], "taller")
+        total += 1
+        groups[g] += 1
+        if s is not None:
+            sizes[s] += 1
+        name = _title(r.get("NOM_ESTAB", "")) or "Sin nombre"
+        acts.setdefault(code, r.get("NOMBRE_ACT", "").strip())
+        hits = tree.query(Point(lon, lat), predicate="intersects")
+        if len(hits):
+            a = acc[agebs[int(hits[0])]["cvegeo"]]
+            a["n"] += 1
+            a["g"][g] += 1
+            if s is not None:
+                a["emp"] += JOBS_MID[s]
+                a["big"] += s >= 5
+                if a["top"] is None or s > a["top"][0]:
+                    a["top"] = (s, name)
+        feats.append([round(lon, 5), round(lat, 5), GROUPS.index(g), -1 if s is None else s, name, code,
+                      (r.get("FECHA_ALTA") or "").strip()])
+    if not total:
+        return {}, {}
+    feats.sort(key=lambda f: -f[3])
+    write_json(out_dir / "work.json", {"groups": GROUPS, "cols": ["lon", "lat", "g", "s", "n", "c", "a"], "rows": feats,
+                                       "acts": acts})
+    fields = {}
+    for a in agebs:
+        v = acc.get(a["cvegeo"])
+        if not v:
+            fields[a["cvegeo"]] = dict(j_n=0, j_emp=0, j_dens=0, j_big=0, j_top=None, **{f"j_{g}": 0 for g in GROUPS})
+            continue
+        fields[a["cvegeo"]] = dict(j_n=v["n"], j_emp=v["emp"], j_dens=round(v["emp"] / a["area_km2"]) if a["area_km2"] else None,
+                                   j_big=v["big"], j_top=v["top"][1] if v["top"] and v["top"][0] >= 3 else None,
+                                   **{f"j_{g}": v["g"][g] for g in GROUPS})
+    manifest.add(Provenance(
+        id=f"inegi_denue_{year}", name=f"DENUE (directorio de negocios), edición {edition}", url=url,
+        license="Términos de Libre Uso de la Información del INEGI", publisher="INEGI", vintage=f"edición {edition}",
+        notes=f"{total} establecimientos dentro del contorno actual del municipio (Marco Geoestadístico 2025). "
+              "Empleos estimados con el punto medio del rango PER_OCU."))
+    print(f"  DENUE {edition}: {total} businesses inside today's municipio")
+    return fields, {"edition": edition, "published": edition, "total": total,
+                    "jobs_est": sum(JOBS_MID[s] * n for s, n in sizes.items()), "groups": dict(groups),
+                    "sizes": [sizes[i] for i in range(len(SIZES))], "n_big": sizes[6],
+                    "jobs_mid": JOBS_MID}

@@ -1,0 +1,65 @@
+{
+  "year": 1998,
+  "heat": {
+    "scenes": [
+      "1998-05-12",
+      "1998-05-28",
+      "1998-07-15"
+    ],
+    "n_scenes": 3,
+    "summers": [
+      1998
+    ],
+    "ageb_min": 41.3,
+    "ageb_max": 47.8,
+    "ageb_median": 44.3,
+    "hottest": [
+      {
+        "cvegeo": "2502000010094",
+        "lst": 47.8
+      },
+      {
+        "cvegeo": "2502000010056",
+        "lst": 45.0
+      },
+      {
+        "cvegeo": "250200001008A",
+        "lst": 44.8
+      }
+    ],
+    "platforms": [
+      "landsat-5"
+    ]
+  },
+  "weather": {
+    "hottest": {
+      "date": "1998-06-22",
+      "tmax": 42.4
+    },
+    "days_40": 21,
+    "n_days": 365
+  },
+  "green": {
+    "window": [
+      "1998-01-01",
+      "1998-12-31"
+    ],
+    "scenes_now": [
+      "1998-01-20 landsat-5",
+      "1998-02-05 landsat-5",
+      "1998-03-09 landsat-5",
+      "1998-03-25 landsat-5",
+      "1998-04-10 landsat-5",
+      "1998-04-26 landsat-5",
+      "1998-05-12 landsat-5",
+      "1998-05-28 landsat-5",
+      "1998-07-15 landsat-5",
+      "1998-11-04 landsat-5",
+      "1998-11-20 landsat-5",
+      "1998-12-06 landsat-5"
+    ],
+    "source": "Landsat",
+    "city_ndvi": 0.232,
+    "city_p_green": 16.8
+  }
+}

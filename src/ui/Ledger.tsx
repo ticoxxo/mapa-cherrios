@@ -4,8 +4,7 @@ import { fmt, fmtDate, t } from '../i18n'
 import { ATLAS_EPITHET } from '../atlasNames'
 import type { Skin } from '../skin'
 import { SkinToggle } from './SkinToggle'
-import { EraToggle } from './EraToggle'
-import type { Era } from '../era'
+import { YearPicker } from './YearPicker'
 
 function Item({ icon, label, value, note, muted }: { icon: React.ReactNode; label: string; value: string; note: string; muted?: boolean }) {
   return (
@@ -21,12 +20,17 @@ function Item({ icon, label, value, note, muted }: { icon: React.ReactNode; labe
 }
 
 /** Libro de cuentas: the top HUD, like a tooled-leather saddlebag strap. */
-export function Ledger({ data, skin, setSkin, era, setEra }: { data: CoreData; skin: Skin; setSkin: (s: Skin) => void; era: Era; setEra: (e: Era) => void }) {
+export function Ledger({ data, skin, setSkin, setYear }: { data: CoreData; skin: Skin; setSkin: (s: Skin) => void; year: number | null; setYear: (y: number) => void }) {
   const antes = data.era === 'antes'
-  // the 2020 view shows only 2020 numbers: no weekly counters there
-  const w = !antes && data.manifest.sources.inaturalist?.status === 'ok' ? data.stats.wildlife : null
-  const jb = !antes && data.manifest.sources.inegi_denue?.status === 'ok' ? data.stats.work : null
-  const wx = !antes && data.manifest.sources.nasa_power?.status === 'ok' ? data.stats.weather : null
+  const hoy = data.view === 'hoy'
+  const past = !hoy && !antes
+  // weekly counters only for today; a past year shows that year's own numbers
+  const w = hoy && data.manifest.sources.inaturalist?.status === 'ok' ? data.stats.wildlife : null
+  const jb = !antes && (past || data.manifest.sources.inegi_denue?.status === 'ok') ? data.stats.work : null
+  const wx = hoy && data.manifest.sources.nasa_power?.status === 'ok' ? data.stats.weather : null
+  const pop = past ? data.index?.population.years[String(data.year)] : null
+  const yw = past ? data.yearWeather : null
+  const yWild = past ? data.stats.wildlife : null
   return (
     <header className="ledger">
       <div className="crest" title={skin === 'atlas' ? `${ATLAS_EPITHET.name}: “${ATLAS_EPITHET.gloss}” (nombre inventado)` : undefined}>
@@ -34,7 +38,13 @@ export function Ledger({ data, skin, setSkin, era, setEra }: { data: CoreData; s
         <span className="crest-sub">{t('subtitle')}</span>
       </div>
       <div className="ledger-items">
-        {antes ? (
+        {past ? (
+          <Item icon={<ModeIcon id="people" size={22} />} label={`Población en ${data.year}`} value={pop?.total != null ? fmt(pop.total) : t('no_data')}
+            muted={pop?.total == null}
+            note={pop?.total != null
+              ? `Gente que vivía en ${pop.rows.map(r => r.name).join(' y ')} según el censo de ${data.year}`
+              : `No hay un censo de ${data.year} en el mapa. Los censos están en los años marcados con un punto.`} />
+        ) : antes ? (
           <Item icon={<ModeIcon id="people" size={22} />} label="Población en 2020" value={fmt(data.stats.municipio.pop)}
             note="Gente que vivía en Juan José Ríos y El Estero en 2020, cuando eran parte de Guasave y Ahome (Censo 2020 del INEGI)" />
         ) : (
@@ -44,7 +54,15 @@ export function Ledger({ data, skin, setSkin, era, setEra }: { data: CoreData; s
               ? 'El municipio se creó después del Censo 2020: todavía no hay un conteo oficial del municipio. La cifra de 2020 está en «Antes de ser Municipio».'
               : `Gente que vive en el municipio de ${t('title')}, según el INEGI`} />
         )}
-        {w && (
+        {yWild && (
+          <Item icon={<ModeIcon id="wildlife" size={22} />} label={`animales en ${data.year}`} value={fmt(yWild.total)}
+            note={`Animales que la gente reportó en iNaturalist durante ${data.year}`} />
+        )}
+        {yw && (
+          <Item icon={<ModeIcon id="heat" size={22} />} label={`la más alta de ${data.year}`} value={`${fmt(yw.hottest.tmax, 0)} °C`}
+            note={`Temperatura máxima del aire más alta de ${data.year}: el ${new Date(yw.hottest.date + 'T12:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long' })} (NASA POWER, modelado). Días con 40 °C o más: ${fmt(yw.days_40)}.`} />
+        )}
+        {w?.week && (
           <Item icon={<ModeIcon id="wildlife" size={22} />} label={t('l_wild')} value={fmt(w.week.new)}
             note={`Animales que la gente reportó en iNaturalist del ${fmtDate(w.week.from)} al ${fmtDate(w.week.to)}`} />
         )}
@@ -59,7 +77,7 @@ export function Ledger({ data, skin, setSkin, era, setEra }: { data: CoreData; s
         <Item icon={<ScrollIcon />} label={t('l_refresh')} value={fmtDate(data.manifest.generated)} note="La última vez que se actualizaron los datos" />
       </div>
       <div className="ledger-switches">
-        <EraToggle era={era} setEra={setEra} />
+        <YearPicker index={data.index} year={data.year} current={data.index?.current ?? new Date(data.manifest.generated).getFullYear()} setYear={setYear} />
         <SkinToggle skin={skin} setSkin={setSkin} />
       </div>
     </header>

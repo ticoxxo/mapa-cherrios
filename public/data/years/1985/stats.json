@@ -1,0 +1,23 @@
+{
+  "year": 1985,
+  "weather": {
+    "hottest": {
+      "date": "1985-05-29",
+      "tmax": 42.1
+    },
+    "days_40": 4,
+    "n_days": 365
+  },
+  "green": {
+    "window": [
+      "1985-01-01",
+      "1985-12-31"
+    ],
+    "scenes_now": [
+      "1985-01-16 landsat-5"
+    ],
+    "source": "Landsat",
+    "city_ndvi": 0.409,
+    "city_p_green": 81.0
+  }
+}

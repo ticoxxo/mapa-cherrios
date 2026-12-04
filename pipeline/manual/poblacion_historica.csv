@@ -1,0 +1,20 @@
+anio,municipio_padre,lugar_hoy,nombre_publicado,hombres,mujeres,total,fuente
+1930,Ahome,jjr,Ejido Las Vacas,NA,NA,170,https://www.eumed.net/libros-gratis/2010f/862/Del%20Mahone%20a%20la%20Batequis%20de%20la%20sierra%20al%20valle.htm
+1950,Ahome,jjr,Ejido Las Vacas,NA,NA,222,https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=702825412685
+1960,Guasave,jjr,Juan Jose Rios,3690,3504,7194,https://www.inegi.org.mx/programas/ccpv/1960/#publicaciones
+1970,Ahome,estero,Estero Juan Jose Rios,NA,NA,558,https://en.www.inegi.org.mx/app/archivohistorico/ficha.html?doc=4041
+1970,Guasave,jjr,GENERAL JU A N JOSE RIOS,NA,NA,12675,https://en.www.inegi.org.mx/app/archivohistorico/ficha.html?doc=4041
+1980,Ahome,estero,Estero Juan Jose Rios,1836,1819,3655,https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=702825415709
+1980,Guasave,jjr,GENERAL JU A N JOSE RIOS,10266,10033,20299,https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=702825415709
+1990,Ahome,estero,Estero Juan Jose Rios,2132,2139,4271,https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=702825419912
+1990,Guasave,jjr,GENERAL JU A N JOSE RIOS,11000,10987,21987,https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=702825419912
+1995,Ahome,estero,Estero Juan Jose Rios,11421,11553,22974,https://en.www.inegi.org.mx/programas/ccpv/1995/default.html#microdata
+1995,Guasave,jjr,GENERAL JU A N JOSE RIOS,4585,2359,13779,https://en.www.inegi.org.mx/programas/ccpv/1995/default.html#microdata
+2000,Ahome,estero,Estero Juan Jose Rios,2366,2281,4647,https://www.inegi.org.mx/programas/ccpv/2000/#datos_abiertos
+2000,Guasave,jjr,GENERAL JU A N JOSE RIOS,11599,11873,23472,https://www.inegi.org.mx/programas/ccpv/2000/#datos_abiertos
+2005,Ahome,estero,Estero Juan Jose Rios,2127,2153,4280,https://www.inegi.org.mx/programas/ccpv/2005/#datos_abiertos
+2005,Guasave,jjr,GENERAL JU A N JOSE RIOS,11489,11979,23468,https://www.inegi.org.mx/programas/ccpv/2005/#datos_abiertos
+2010,Ahome,estero,Estero Juan Jose Rios,2182,2203,4385,https://www.inegi.org.mx/programas/ccpv/2010/#datos_abiertos
+2010,Guasave,jjr,GENERAL JU A N JOSE RIOS,11579,11974,23553,https://www.inegi.org.mx/programas/ccpv/2010/#datos_abiertos
+2020,Ahome,estero,Estero Juan Jose Rios,2115,2128,4243,https://www.inegi.org.mx/programas/ccpv/2020/#datos_abiertos
+2020,Guasave,jjr,GENERAL JU A N JOSE RIOS,11057,11364,22421,https://www.inegi.org.mx/programas/ccpv/2020/#datos_abiertos

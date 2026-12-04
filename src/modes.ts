@@ -1,5 +1,5 @@
 import type { Key } from './i18n'
-import type { Manifest, Stats } from './data'
+import type { Manifest, Stats, YearIndex, YearSummary } from './data'
 import { ANTES_MODES, type Era } from './era'
 
 export type ModeId = 'realm' | 'people' | 'wealth' | 'heat' | 'green' | 'wildlife' | 'work' | 'water' | 'campo'
@@ -18,9 +18,18 @@ export const MODES: { id: ModeId; label: Key; hint: string }[] = [
 
 /** only_antes = this data exists only for 2020 (see "Antes de ser Municipio");
  *  only_municipio = current data, not shown in the 2020 view. */
-export type ModeState = 'ok' | 'unavailable' | 'soon' | 'only_antes' | 'only_municipio'
+export type ModeState = 'ok' | 'unavailable' | 'soon' | 'only_antes' | 'only_municipio' | 'no_year'
 
-export function modeState(m: Manifest, id: ModeId, era: Era = 'municipio'): ModeState {
+/** `yi`: the year on screen when it is a past year on today's zones (línea del tiempo). no_year = that year has no
+ *  data for this mode. */
+export function modeState(m: Manifest, id: ModeId, era: Era = 'municipio', yi?: YearSummary | null): ModeState {
+  if (yi && (yi.view === 'municipio' || yi.view === 'historia')) {
+    if (id === 'realm') return 'ok'
+    if (id === 'wealth') return 'only_antes'
+    if (id === 'people') return yi.view === 'municipio' ? 'only_antes' : yi.pop != null ? 'ok' : 'no_year'
+    const s = yi.modes[id]
+    return s === 'ok' || s === 'partial' ? 'ok' : 'no_year'
+  }
   if (era === 'antes' && !ANTES_MODES.includes(id)) return 'only_municipio'
   const layer = m.layers[era === 'antes' ? `antes_${id}` : id]
   if (era === 'municipio' && layer?.status === 'unavailable' && layer.reason === 'antes') return 'only_antes'
@@ -124,4 +133,15 @@ export const CAMPO_RAMP = ['#f2eedd', '#e6dcaa', '#c9b458', '#8f8233', '#5c541e'
 export const CAMPO_BREAKS = [1, 5, 15, 40]
 export function campoColorExpr(): unknown {
   return ['case', ['==', ['get', 'c_crop'], null], NO_DATA, stepExpr(['get', 'c_crop'], CAMPO_RAMP, CAMPO_BREAKS)]
+}
+
+/** The year closest to `year` that has data for `id` (ties go to the later year), or null. */
+export function nearestYearWith(index: YearIndex, id: ModeId, year: number): number | null {
+  let best: number | null = null
+  for (const y of index.years) {
+    const ok = y.view === 'hoy' || (y.view === 'antes' ? ANTES_MODES.includes(id) : modeState({ generated: '', sources: {}, layers: {} }, id, 'municipio', y) === 'ok')
+    if (!ok || y.year === year) continue
+    if (best == null || Math.abs(y.year - year) < Math.abs(best - year) || (Math.abs(y.year - year) === Math.abs(best - year) && y.year > best)) best = y.year
+  }
+  return best
 }

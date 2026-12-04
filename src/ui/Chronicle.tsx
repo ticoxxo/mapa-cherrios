@@ -16,7 +16,7 @@ export function Chronicle({ data }: { data: CoreData }) {
         {
           date,
           title: 'Municipio nuevo',
-          text: `En 2021 el Congreso de Sinaloa creó el municipio de ${t('title')}; antes era parte de Guasave. El mapa tiene ${fmt(s.n_ageb)} barrios de hoy. Para ver los números del Censo 2020, usa «${t('era_antes')}».`,
+          text: `En 2021 el Congreso de Sinaloa creó el municipio de ${t('title')}; antes era parte de Guasave. El mapa tiene ${fmt(s.n_ageb)} barrios de hoy. Para ver los números del Censo 2020, elige el año 2020 («${t('era_antes')}»); los años de antes están en el selector de año.`,
           source: 'INEGI, Marco Geoestadístico dic. 2025',
         },
         ...(weekly.length ? [] : [{ date, title: 'Se avisa', text: 'Cada semana aquí saldrán las noticias del pueblo: animales, verdor, calor, chamba y agua.', source: undefined }]),

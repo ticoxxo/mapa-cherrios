@@ -1,0 +1,61 @@
+{
+  "year": 1992,
+  "heat": {
+    "scenes": [
+      "1992-05-19",
+      "1992-06-04",
+      "1992-08-31"
+    ],
+    "n_scenes": 3,
+    "summers": [
+      1992
+    ],
+    "ageb_min": 41.5,
+    "ageb_max": 46.1,
+    "ageb_median": 43.8,
+    "hottest": [
+      {
+        "cvegeo": "250200001008A",
+        "lst": 46.1
+      },
+      {
+        "cvegeo": "2502000010075",
+        "lst": 45.3
+      },
+      {
+        "cvegeo": "2502000010037",
+        "lst": 44.7
+      }
+    ],
+    "platforms": [
+      "landsat-4",
+      "landsat-5"
+    ]
+  },
+  "weather": {
+    "hottest": {
+      "date": "1992-06-24",
+      "tmax": 43.1
+    },
+    "days_40": 16,
+    "n_days": 366
+  },
+  "green": {
+    "window": [
+      "1992-01-01",
+      "1992-12-31"
+    ],
+    "scenes_now": [
+      "1992-01-04 landsat-5",
+      "1992-02-29 landsat-4",
+      "1992-04-01 landsat-4",
+      "1992-04-25 landsat-5",
+      "1992-05-19 landsat-4",
+      "1992-06-04 landsat-4",
+      "1992-08-31 landsat-5"
+    ],
+    "source": "Landsat",
+    "city_ndvi": 0.228,
+    "city_p_green": 12.4
+  }
+}

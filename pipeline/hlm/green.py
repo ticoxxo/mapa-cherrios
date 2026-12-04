@@ -57,29 +57,39 @@ def _search(collection: str, start: dt.date, end: dt.date, query: dict | None = 
     return _json(STAC, body)["features"]
 
 
-def _ndvi_composite(start: dt.date, end: dt.date, transform, w, h, token: str):
+def _s2_ndvi(it, transform, w, h, token):
+    """NDVI of one Sentinel-2 L2A item on the grid (clouds removed with SCL), or None."""
+    a = it["assets"]
+    try:
+        scl = _read(f"{a['SCL']['href']}?{token}", transform, w, h)
+        if (scl > 0).mean() < 0.05:  # tile barely touches the city window
+            return None
+        red = _read(f"{a['B04']['href']}?{token}", transform, w, h, "average").astype("float32")
+        nir = _read(f"{a['B08']['href']}?{token}", transform, w, h, "average").astype("float32")
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! skipped {it['id']}: {e}")
+        return None
+    off = 1000.0 if str(it["properties"].get("s2:processing_baseline", "00")) >= "04.00" else 0.0
+    r, n = (red - off) / 10000, (nir - off) / 10000
+    with np.errstate(divide="ignore", invalid="ignore"):
+        ndvi = (n - r) / (n + r)
+    ndvi[np.isin(scl, list(SCL_BAD)) | (red == 0) | (nir == 0) | ((n + r) <= 0)] = np.nan
+    return ndvi.astype("float32")
+
+
+def _ndvi_composite(start: dt.date, end: dt.date, transform, w, h, token: str, items: list | None = None):
     import rasterio
-    items = _search("sentinel-2-l2a", start, end, {"eo:cloud_cover": {"lt": MAX_CLOUD}})
+    from concurrent.futures import ThreadPoolExecutor
+    if items is None:
+        items = _search("sentinel-2-l2a", start, end, {"eo:cloud_cover": {"lt": MAX_CLOUD}})
+    items = sorted(items, key=lambda f: f["properties"]["datetime"])
     stack, used = [], []
     with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", GDAL_HTTP_MAX_RETRY="4", GDAL_HTTP_RETRY_DELAY="2"):
-        for it in sorted(items, key=lambda f: f["properties"]["datetime"]):
-            a = it["assets"]
-            try:
-                scl = _read(f"{a['SCL']['href']}?{token}", transform, w, h)
-                if (scl > 0).mean() < 0.05:  # tile barely touches the city window
-                    continue
-                red = _read(f"{a['B04']['href']}?{token}", transform, w, h, "average").astype("float32")
-                nir = _read(f"{a['B08']['href']}?{token}", transform, w, h, "average").astype("float32")
-            except Exception as e:  # noqa: BLE001
-                print(f"  ! skipped {it['id']}: {e}")
-                continue
-            off = 1000.0 if str(it["properties"].get("s2:processing_baseline", "00")) >= "04.00" else 0.0
-            r, n = (red - off) / 10000, (nir - off) / 10000
-            with np.errstate(divide="ignore", invalid="ignore"):
-                ndvi = (n - r) / (n + r)
-            bad = np.isin(scl, list(SCL_BAD)) | (red == 0) | (nir == 0) | ((n + r) <= 0)
-            ndvi[bad] = np.nan
-            stack.append(ndvi.astype("float32"))
+        with ThreadPoolExecutor(6) as ex:
+            res = list(ex.map(lambda it: _s2_ndvi(it, transform, w, h, token), items))
+    for it, ndvi in zip(items, res):
+        if ndvi is not None:
+            stack.append(ndvi)
             used.append(f"{it['properties']['datetime'][:10]} {it['properties']['s2:mgrs_tile']}")
     if not stack:
         return None, []
@@ -207,3 +217,116 @@ def build_green(manifest: Manifest, agebs: list[dict]) -> dict:
     print(f"  green: {len(used_now)} passes now, {len(used_ago)} a year ago; city NDVI {stats['city_ndvi']} "
           f"(was {stats['city_ndvi_ago']}); {stats['city_p_tree']}% tree cover; {len(feats)} trees drawn")
     return stats
+
+
+# ---------------------------------------------------------------- timeline (past years)
+FIRST_LANDSAT_NDVI = 1984
+FIRST_S2 = 2017  # Sentinel-2 L2A on the Planetary Computer starts in 2017 (earlier years are partial)
+YEAR_SCENES = 12
+
+
+def _landsat_ndvi_year(year: int, T, w, h, token: str):
+    """Median NDVI of up to YEAR_SCENES clear Landsat scenes of the whole year (Collection 2 surface reflectance:
+    scale 0.0000275, offset −0.2; clouds and shadows removed with QA_PIXEL)."""
+    import rasterio
+    from .heat import QA_BAD, _platforms, year_scenes
+    plats, _ = _platforms(year)
+    nir_key = "nir08"
+    items = year_scenes(year, ("01-01", "12-31"), MAX_CLOUD, ("red", nir_key, "qa_pixel"))
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(it):
+        a = it["assets"]
+        try:
+            qa = _read(f"{a['qa_pixel']['href']}?{token}", T, w, h)
+            red = _read(f"{a['red']['href']}?{token}", T, w, h, "average").astype("float32")
+            nir = _read(f"{a[nir_key]['href']}?{token}", T, w, h, "average").astype("float32")
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! skipped {it['id']}: {e}")
+            return None
+        r, n = red * 0.0000275 - 0.2, nir * 0.0000275 - 0.2
+        with np.errstate(divide="ignore", invalid="ignore"):
+            ndvi = (n - r) / (n + r)
+        ndvi[((qa & QA_BAD) != 0) | (red == 0) | (nir == 0) | ((n + r) <= 0)] = np.nan
+        return None if 1 - np.isnan(ndvi).mean() < 0.3 else ndvi.astype("float32")
+
+    stack, used = [], []
+    with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", GDAL_HTTP_MAX_RETRY="4", GDAL_HTTP_RETRY_DELAY="2"):
+        with ThreadPoolExecutor(6) as ex:
+            res = list(ex.map(one, items))
+    for it, ndvi in zip(items, res):
+        if ndvi is not None:
+            stack.append(ndvi)
+            used.append(f"{it['properties']['datetime'][:10]} {it['properties']['platform']}")
+    if not stack:
+        return None, []
+    import warnings
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        return np.nanmedian(np.stack(stack), axis=0).astype("float32"), used
+
+
+def _s2_ndvi_year(year: int, T, w, h, token: str):
+    """Median NDVI of the clearest Sentinel-2 pass of each month of `year`, per MGRS tile (both tiles over the
+    municipio), read in parallel."""
+    items = _search("sentinel-2-l2a", dt.date(year, 1, 1), dt.date(year, 12, 31), {"eo:cloud_cover": {"lt": MAX_CLOUD}})
+    best: dict[tuple, dict] = {}
+    for it in items:
+        k = (it["properties"]["datetime"][:7], it["properties"].get("s2:mgrs_tile"))
+        if k not in best or it["properties"]["eo:cloud_cover"] < best[k]["properties"]["eo:cloud_cover"]:
+            best[k] = it
+    return _ndvi_composite(None, None, T, w, h, token, items=list(best.values()))
+
+
+def build_year(manifest: Manifest, agebs: list[dict], year: int) -> tuple[dict, dict]:
+    """Timeline: median NDVI of the whole `year` per zone (Sentinel-2 from 2017, Landsat before)."""
+    from rasterio.features import rasterize
+    from rasterio.warp import transform_geom
+    from shapely.geometry import mapping
+    if year < FIRST_LANDSAT_NDVI:
+        return {}, {}
+    s2 = year >= FIRST_S2
+    cache = CACHE / f"ndvi_year_{year}.npz"
+    T, w, h = _grid(RES if s2 else 30.0)
+    if cache.exists():
+        z = np.load(cache)
+        comp, used = z["comp"], [str(x) for x in z["used"]]
+    else:
+        try:
+            tok = _json(TOKEN.format("sentinel-2-l2a" if s2 else "landsat-c2-l2"))["token"]
+            comp, used = (_s2_ndvi_year if s2 else _landsat_ndvi_year)(year, T, w, h, tok)
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! green {year}: {e}")
+            return {}, {}
+        if comp is None:
+            print(f"  green {year}: no clear scenes")
+            return {}, {}
+        CACHE.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(cache, comp=comp, used=np.array(used))
+    shapes = [(transform_geom("EPSG:4326", UTM, mapping(a["geom"])), i + 1) for i, a in enumerate(agebs)]
+    ids = rasterize(shapes, out_shape=(h, w), transform=T, fill=0, dtype="int32")
+    ok = ~np.isnan(comp)
+    s = np.bincount(ids[ok], weights=comp[ok].astype("float64"), minlength=len(agebs) + 1)
+    g = np.bincount(ids[ok], weights=(comp[ok] >= GREEN_NDVI).astype("float64"), minlength=len(agebs) + 1)
+    c = np.bincount(ids[ok], minlength=len(agebs) + 1)
+    fields = {}
+    for i, a in enumerate(agebs):
+        k = i + 1
+        fields[a["cvegeo"]] = {"ndvi": round(float(s[k] / c[k]), 3) if c[k] >= 3 else None,
+                               "p_green": round(float(100 * g[k] / c[k]), 1) if c[k] >= 3 else None}
+    city = (ids > 0) & ok
+    if not city.any():
+        return {}, {}
+    src = "Sentinel-2" if s2 else "Landsat"
+    stats = {"window": [f"{year}-01-01", f"{year}-12-31"], "scenes_now": used, "source": src,
+             "city_ndvi": round(float(comp[city].mean()), 3),
+             "city_p_green": round(float(100 * (comp[city] >= GREEN_NDVI).mean()), 1)}
+    manifest.add(Provenance(
+        id=f"ndvi_{year}", name=f"Verdor (NDVI) del año {year}",
+        url="https://planetarycomputer.microsoft.com/dataset/" + ("sentinel-2-l2a" if s2 else "landsat-c2-l2"),
+        license="Copernicus Sentinel data (uso libre con atribución)" if s2 else "Dominio público (USGS)",
+        publisher=("Copernicus / ESA — Sentinel-2" if s2 else "USGS / NASA — Landsat") + " (vía Microsoft Planetary Computer)",
+        vintage=str(year), notes=f"Mediana por píxel de {len(used)} pasadas despejadas del año ({src}); nubes quitadas "
+                                 + ("con la clasificación SCL." if s2 else "con QA_PIXEL.")))
+    print(f"  green {year}: {len(used)} passes ({src}), city NDVI {stats['city_ndvi']}")
+    return fields, stats

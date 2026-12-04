@@ -166,6 +166,27 @@ information, and showed values up to 540 %. The pipeline now stops if any share 
 - La Gaceta writes a Campo entry when a new SIAP cierre year appears (or the first time), from 25-020 if it exists,
   otherwise from Guasave, saying so.
 
+## Línea del tiempo rules
+
+- The picker lists every year from the first census on file (1930) to today. **Today** = the live data; **2020** =
+  «Antes de ser Municipio»; every other year shows only the datasets that really exist for it, on today's zones
+  (INEGI 2025, labelled "zonas de hoy"). Absent = "Sin datos de <año>", never 0 and never interpolated.
+- **Population 1930–2020**: `pipeline/manual/poblacion_historica.csv`, captured by the owner from INEGI census
+  publications (1930: regional history book, secondary source; labelled so). Names are shown as published
+  (Ejido Las Vacas, General Juan José Ríos, Estero Juan José Ríos) with today's name. Rows where hombres + mujeres ≠
+  total are rejected: **1995** is rejected today (Guasave row: 4,585 + 2,359 ≠ 13,779; its totals also look swapped
+  with Ahome's) and shows "sin datos" until the source row is corrected. 2020 matches the Censo 2020 exactly.
+  Circles are placed at the centre of each locality's 2020 census zones; area ∝ population, same scale every year.
+- **Fauna**: iNaturalist research-grade observations **observed** that year (same licence and privacy filters).
+- **Calor**: Landsat C2 L2 surface temperature, median of ≤ 12 clear May–September scenes of that year
+  (Landsat 4/5/7 before 2013, 8/9 after); per-zone numbers only, picture from 2021. "Visto desde satélite".
+- **Verde**: median NDVI of the whole year (≤ 12 clearest passes: Sentinel-2 from 2017, Landsat before). Not the
+  same as today's 30-day window; the legend says so. No cartoon trees for past years (WorldCover is 2021 only).
+- **Chamba**: the last DENUE edition published that year (found from 2018 on); businesses kept by today's outline.
+- **Agua**: the last REPDA release in the Zenodo record dated that year (2017, 2019–2025) and that year's drought reports
+  (2003+). **Campo**: SIAP cierre of that year for Guasave and Ahome (2003+), whole municipios.
+- Colour breaks are pooled over all past years so a colour means the same value in every year.
+
 ## Known gaps
 
 - **No census for the new municipio yet.** The next one (2030) will use the new keys; until then census figures

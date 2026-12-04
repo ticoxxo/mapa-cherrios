@@ -24,6 +24,14 @@ uv run --directory pipeline python -m hlm.run --skip blocks,streets,osm,wildlife
 uv run --directory pipeline python -m hlm.run --skip blocks,streets,osm,wildlife,heat,green,work,water   # only Campo
 ```
 
+Línea del tiempo (past years, see `hlm/years.py`):
+
+```bash
+uv run --directory pipeline python -m hlm.run --years-only                 # build missing past years + years/index.json
+uv run --directory pipeline python -m hlm.run --years-only --years 1990    # rebuild one year
+uv run --directory pipeline python -m hlm.run --no-years                   # full run without touching the timeline
+```
+
 Skipping `wildlife`, `heat`, `green`, `work`, `water` or `campo` keeps that mode's numbers from the previous run (they are not
 blanked), and La Gaceta only writes entries for steps that actually ran.
 
@@ -49,6 +57,8 @@ Delete a cached file to force a fresh download. `HLM_CACHE` and `HLM_OUT` overri
 | `campo.geojson`, `campo.png` | INEGI USV Serie VII farmland polygons clipped to the municipio (`tipo` riego / temporal / humedad, `ha`) and the WorldCover 2021 cropland picture (bounds in `stats.json → campo.cropland.image`); loaded the first time Campo is opened |
 | `stats.json` | City totals, density class breaks and medians used by legends and descriptions |
 | `manifest.json` | Provenance and status of every source and layer (2020-view layers are prefixed `antes_`) |
+| `years/index.json` | Línea del tiempo: every year from the first census on file to today with its view and which modes have data, the census population series (and rejected years), hitos, and the colour breaks shared by all past years |
+| `years/<Y>/zones.json`, `years/<Y>/stats.json` | A past year's per-zone fields on today's zones (no geometry) and its city numbers per mode; optional `work.json`, `water.json` (same row format as today) and `heat.png` (2021+) |
 | `antes/agebs.geojson`, `antes/realms.geojson`, `antes/blocks.geojson`, `antes/stats.json` | "Antes de ser Municipio": the 20 AGEBs of the 2020 census edition (Guasave 011-0138, Ahome 001-0136) with Censo 2020 fields and CONAPO / CONEVAL grades, their territorios, 2020 blocks and totals |
 
 ## Modules
@@ -67,6 +77,8 @@ Delete a cached file to force a fresh download. `HLM_CACHE` and `HLM_OUT` overri
 - `hlm/campo.py`: INEGI USV Serie VII farmland (CONABIO copy of the national shapefile, clipped), WorldCover cropland share per AGEB and `campo.png`, SIAP cierre agrícola for 25-020 / Guasave / Ahome (last 3 years)
 - `hlm/chronicle.py`: weekly snapshot (`history.json`) and La Gaceta entries (`chronicle.json`)
 - `hlm/realms.py`: k-means *territorios*, names, colours and brands
+- `hlm/historia.py`: census population since 1930 (`manual/poblacion_historica.csv`, checked: men + women = total, 2020 = Censo 2020) and hitos
+- `hlm/years.py`: línea del tiempo; calls each module's `build_year()` (iNaturalist by observation date, Landsat summer LST 1984+, yearly NDVI from Landsat / Sentinel-2 2017+, NASA POWER 1981+, DENUE editions, REPDA releases of that year, drought reports, SIAP cierre of that year)
 - `hlm/run.py`: orchestration; `build_antes()` writes the 2020 view into `public/data/antes/`
 
 ## When a portal blocks scripts (CONAPO / CONEVAL)

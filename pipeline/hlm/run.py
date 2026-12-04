@@ -13,7 +13,7 @@ import statistics
 
 from shapely.geometry import mapping
 
-from . import base, campo, chronicle, coast, green, heat, osm, people, realms, wealth, water, wildlife, work
+from . import base, campo, chronicle, coast, green, heat, osm, people, realms, wealth, water, wildlife, work, years
 from .common import ANTES_CITY, ANTES_LOCS, OUT, OUT_ANTES, PLACE, Manifest, Provenance, round_coords, write_json
 
 
@@ -118,6 +118,7 @@ def build_antes(m: Manifest, places, skip, farm=None):
     write_json(OUT_ANTES / "stats.json", stats, compact=False)
     if "blocks" not in skip:
         base.build_blocks_2020(m, block_pop)
+    return {k: v.get("pop") for k, v in totals.items() if k != "municipio"}
 
 
 CARRY = {"wildlife": (("wildlife",), lambda k: k.startswith("w_")),
@@ -151,8 +152,12 @@ def _carry_over(agebs, skip):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--skip", default="", help="comma list: blocks,streets,osm,wildlife,heat,green,work,water,campo")
+    ap.add_argument("--years", default="", help="línea del tiempo: comma list of past years to rebuild (e.g. 1990,2023)")
+    ap.add_argument("--no-years", action="store_true", help="do not touch the línea del tiempo")
+    ap.add_argument("--years-only", action="store_true", help="only build the línea del tiempo (missing years + --years)")
     args = ap.parse_args(argv)
     skip = set(filter(None, args.skip.split(",")))
+    rebuild = {int(y) for y in args.years.split(",") if y.strip()}
 
     m = Manifest()
     prev = OUT / "manifest.json"
@@ -164,6 +169,12 @@ def main(argv=None):
     print("• base geometry")
     agebs = base.load_agebs(m)
     area = base.load_municipio(m)
+    if args.years_only:
+        antes = json.loads((OUT_ANTES / "stats.json").read_text(encoding="utf-8")) if (OUT_ANTES / "stats.json").exists() else {}
+        years.build_years(m, agebs, area, rebuild, {k: v.get("pop") for k, v in antes.get("localities", {}).items()})
+        write_json(OUT / "manifest.json", {"generated": m.generated, "sources": m.sources, "layers": m.layers}, compact=False)
+        print("done.")
+        return
     print("• people (census 2020; none for the new municipio's zones)")
     census, block_pop, totals = people.load_census(m)
     print("• sea (Natural Earth)")
@@ -263,7 +274,9 @@ def main(argv=None):
         print("• blocks")
         base.build_blocks(m, block_pop)
 
-    build_antes(m, places, skip, farm)
+    census2020 = build_antes(m, places, skip, farm)
+    if not args.no_years:
+        years.build_years(m, agebs, area, rebuild, census2020)
 
     f_wild, f_lst, f_weather, f_veg, f_jobs, f_wat, f_farm = fresh
     chronicle.update(f_wild, f_lst, f_weather, agebs, rs, f_veg, f_jobs, f_wat, f_farm)

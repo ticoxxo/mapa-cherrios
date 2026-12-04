@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T18:46:30+00:00",
+  "generated": "2026-12-04T18:43:29+00:00",
   "sources": {
     "inegi_mg_ageb": {
       "id": "inegi_mg_ageb",
@@ -8,7 +8,7 @@
       "license": "INEGI Términos de libre uso de la información (compatible CC-BY 4.0)",
       "publisher": "INEGI",
       "vintage": "INEGI. Marco Geoestadístico, diciembre de 2025",
-      "retrieved": "2026-12-03",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "Boundaries are Dec 2025; census statistics are 2020 and joined by CVEGEO. AGEBs created after 2020 have no census figures.",
       "modeled": false
@@ -20,7 +20,7 @@
       "license": "INEGI Términos de libre uso de la información (compatible CC-BY 4.0)",
       "publisher": "INEGI",
       "vintage": "Marco Geoestadístico, diciembre 2025",
-      "retrieved": "2026-12-03",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "",
       "modeled": false
@@ -32,7 +32,7 @@
       "license": "INEGI Términos de libre uso de la información",
       "publisher": "INEGI",
       "vintage": "2020",
-      "retrieved": "2026-11-30",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "'*' cells (confidentiality, < 3 dwellings) are treated as missing, never as zero.",
       "modeled": false
@@ -44,7 +44,7 @@
       "license": "Dominio público",
       "publisher": "Natural Earth",
       "vintage": "5.1",
-      "retrieved": "2026-11-30",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "Contorno aproximado de la costa (escala 1:10 millones).",
       "modeled": false
@@ -56,7 +56,7 @@
       "license": "ODbL 1.0 — © OpenStreetMap contributors",
       "publisher": "OpenStreetMap contributors",
       "vintage": "live",
-      "retrieved": "2026-11-30",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "bbox (25.44, -109.13, 25.96, -108.64)",
       "modeled": false
@@ -68,9 +68,9 @@
       "license": "Por observación: CC0 / CC BY / CC BY-NC (se excluyen las de todos los derechos reservados)",
       "publisher": "iNaturalist",
       "vintage": "en vivo",
-      "retrieved": "2026-11-30",
+      "retrieved": "2026-12-04",
       "status": "ok",
-      "notes": "8,403 observaciones; 3,192 sin licencia abierta excluidas; 241 con ubicación oculta (no se dibujan).",
+      "notes": "8,408 observaciones; 3,193 sin licencia abierta excluidas; 241 con ubicación oculta (no se dibujan).",
       "modeled": false
     },
     "landsat_lst": {
@@ -92,7 +92,7 @@
       "license": "Dominio público (NASA)",
       "publisher": "NASA POWER",
       "vintage": "diario, con unos días de retraso",
-      "retrieved": "2026-11-30",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "Producto de reanálisis (MERRA-2/GEOS) en celda de ~0.5°; es un valor para toda la ciudad.",
       "modeled": true
@@ -103,10 +103,10 @@
       "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
       "license": "Copernicus Sentinel data (uso libre con atribución)",
       "publisher": "Copernicus / ESA — Sentinel-2 (vía Microsoft Planetary Computer)",
-      "vintage": "2026-10-31 a 2026-11-30",
-      "retrieved": "2026-11-30",
-      "status": "ok",
-      "notes": "Mediana por píxel de 17 pasadas despejadas (2026-10-31 a 2026-11-30); hace un año: 18 pasadas. Nubes quitadas con la clasificación SCL.",
+      "vintage": "últimos 30 días",
+      "retrieved": "2026-12-04",
+      "status": "unavailable",
+      "notes": "HTTP Error 502: Bad Gateway",
       "modeled": false
     },
     "inegi_denue": {
@@ -116,7 +116,7 @@
       "license": "Términos de Libre Uso de la Información del INEGI",
       "publisher": "INEGI",
       "vintage": "edición 2026-11 (publicada 2026-11-25)",
-      "retrieved": "2026-11-30",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "1756 establecimientos en el municipio 030; 97 sin AGEB urbana. Empleos por AGEB estimados con el punto medio del rango PER_OCU (251+ = 300).",
       "modeled": false
@@ -128,7 +128,7 @@
       "license": "Términos de Libre Uso MX (datos de CONAGUA); documentación del archivo CC BY 4.0",
       "publisher": "CONAGUA (copia íntegra en Zenodo, Gómez-Arias y Moctezuma)",
       "vintage": "corte 2025-06 (último registro 2018-11-30)",
-      "retrieved": "2026-11-30",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "72 pozos y tomas dentro del municipio 25020, 0 sin coordenadas válidas. Volúmenes = lo que autoriza cada título al año, no lo que se bombea. Personas físicas sin nombre y con ubicación redondeada.",
       "modeled": false
@@ -140,7 +140,7 @@
       "license": "Términos de Libre Uso MX",
       "publisher": "SMN / CONAGUA",
       "vintage": "al 2026-11-15",
-      "retrieved": "2026-12-03",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "Cada 15 días desde 2003. Celda vacía = sin sequía (según la hoja NOTAS del archivo).",
       "modeled": false
@@ -152,7 +152,7 @@
       "license": "INEGI Términos de libre uso de la información (compatible CC-BY 4.0)",
       "publisher": "INEGI",
       "vintage": "2025",
-      "retrieved": "2026-11-30",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "",
       "modeled": false
@@ -164,7 +164,7 @@
       "license": "CC-BY 4.0 (derived)",
       "publisher": "Mapa Cherrios",
       "vintage": "derived",
-      "retrieved": "2026-11-30",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "k-means of AGEB centroids (population-weighted when the census covers them, area-weighted otherwise); not an official district.",
       "modeled": true
@@ -200,7 +200,7 @@
       "license": "INEGI Términos de libre uso de la información (compatible CC-BY 4.0)",
       "publisher": "INEGI",
       "vintage": "Censo de Población y Vivienda 2020",
-      "retrieved": "2026-11-30",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "File: https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/geografia/marcogeo/889463807469/25_sinaloa.zip. Outlines as they were in 2020, when Juan José Ríos belonged to Guasave and El Estero to Ahome; they share CVEGEO with the 2020 census tables.",
       "modeled": false
@@ -212,7 +212,7 @@
       "license": "CC-BY 4.0",
       "publisher": "CONAPO",
       "vintage": "2020",
-      "retrieved": "2026-11-30",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "File: https://repodatos.atdt.gob.mx/api_update/conapo/indices_marginacion/imu_2020.csv",
       "modeled": false
@@ -224,7 +224,7 @@
       "license": "CC-BY 4.0",
       "publisher": "CONEVAL",
       "vintage": "2020",
-      "retrieved": "2026-11-30",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "File: https://repodatos.atdt.gob.mx/api_update/coneval/rezago_social/grs_ageb_2020.csv",
       "modeled": false
@@ -248,7 +248,7 @@
       "license": "Términos de Libre Uso de la Información del INEGI",
       "publisher": "INEGI (copia del continuo nacional en el geoportal de CONABIO)",
       "vintage": "Serie VII (2018), publicada 2021",
-      "retrieved": "2026-11-30",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "Solo las clases de agricultura (riego, temporal), recortadas al municipio 25-020. Escala 1:250 000: las orillas son aproximadas y las parcelas chicas no se ven.",
       "modeled": false
@@ -260,7 +260,7 @@
       "license": "CC-BY 4.0",
       "publisher": "ESA WorldCover consortium (vía Microsoft Planetary Computer)",
       "vintage": "2021",
-      "retrieved": "2026-11-30",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "Clasificación automática de imágenes de satélite: lo que se ve sembrado, no un registro de parcelas.",
       "modeled": true
@@ -272,7 +272,7 @@
       "license": "Términos de Libre Uso MX",
       "publisher": "SIAP — Secretaría de Agricultura y Desarrollo Rural",
       "vintage": "cierres 2023–2025",
-      "retrieved": "2026-11-30",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "El SIAP todavía no publica a Juan José Ríos (25-020) por separado: sus siembras van dentro de Guasave y Ahome. Esos totales son de los municipios completos y se muestran en «Antes de ser Municipio».",
       "modeled": false
@@ -284,7 +284,7 @@
       "license": "ver la fuente",
       "publisher": "eumed.net (libro)",
       "vintage": "1930",
-      "retrieved": "2026-12-03",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "Población por localidad tal como se publicó; capturada por el equipo del mapa. Fuente secundaria.",
       "modeled": false
@@ -296,7 +296,7 @@
       "license": "Términos de Libre Uso de la Información del INEGI",
       "publisher": "INEGI",
       "vintage": "1950",
-      "retrieved": "2026-12-03",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "Población por localidad tal como se publicó; capturada por el equipo del mapa.",
       "modeled": false
@@ -308,7 +308,7 @@
       "license": "Términos de Libre Uso de la Información del INEGI",
       "publisher": "INEGI",
       "vintage": "1960",
-      "retrieved": "2026-12-03",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "Población por localidad tal como se publicó; capturada por el equipo del mapa.",
       "modeled": false
@@ -320,7 +320,7 @@
       "license": "Términos de Libre Uso de la Información del INEGI",
       "publisher": "INEGI",
       "vintage": "1970",
-      "retrieved": "2026-12-03",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "Población por localidad tal como se publicó; capturada por el equipo del mapa.",
       "modeled": false
@@ -332,7 +332,7 @@
       "license": "Términos de Libre Uso de la Información del INEGI",
       "publisher": "INEGI",
       "vintage": "1980",
-      "retrieved": "2026-12-03",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "Población por localidad tal como se publicó; capturada por el equipo del mapa.",
       "modeled": false
@@ -344,7 +344,7 @@
       "license": "Términos de Libre Uso de la Información del INEGI",
       "publisher": "INEGI",
       "vintage": "1990",
-      "retrieved": "2026-12-03",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "Población por localidad tal como se publicó; capturada por el equipo del mapa.",
       "modeled": false
@@ -356,7 +356,7 @@
       "license": "Términos de Libre Uso de la Información del INEGI",
       "publisher": "INEGI",
       "vintage": "2000",
-      "retrieved": "2026-12-03",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "Población por localidad tal como se publicó; capturada por el equipo del mapa.",
       "modeled": false
@@ -368,7 +368,7 @@
       "license": "Términos de Libre Uso de la Información del INEGI",
       "publisher": "INEGI",
       "vintage": "2005",
-      "retrieved": "2026-12-03",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "Población por localidad tal como se publicó; capturada por el equipo del mapa.",
       "modeled": false
@@ -380,7 +380,7 @@
       "license": "Términos de Libre Uso de la Información del INEGI",
       "publisher": "INEGI",
       "vintage": "2010",
-      "retrieved": "2026-12-03",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "Población por localidad tal como se publicó; capturada por el equipo del mapa.",
       "modeled": false
@@ -392,7 +392,7 @@
       "license": "Términos de Libre Uso de la Información del INEGI",
       "publisher": "INEGI",
       "vintage": "2020",
-      "retrieved": "2026-12-03",
+      "retrieved": "2026-12-04",
       "status": "ok",
       "notes": "Población por localidad tal como se publicó; capturada por el equipo del mapa.",
       "modeled": false
@@ -2070,7 +2070,7 @@
         "inaturalist",
         "inegi_mg_ageb"
       ],
-      "count": 4970
+      "count": 4974
     },
     "heat": {
       "status": "ok",
@@ -2080,11 +2080,12 @@
       ]
     },
     "green": {
-      "status": "ok",
+      "status": "unavailable",
       "sources": [
         "sentinel2_ndvi",
         "esa_worldcover"
-      ]
+      ],
+      "reason": "HTTP Error 502: Bad Gateway"
     },
     "work": {
       "status": "ok",

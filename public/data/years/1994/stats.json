@@ -1,0 +1,67 @@
+{
+  "year": 1994,
+  "heat": {
+    "scenes": [
+      "1994-05-01",
+      "1994-06-02",
+      "1994-07-20",
+      "1994-09-06",
+      "1994-09-22"
+    ],
+    "n_scenes": 5,
+    "summers": [
+      1994
+    ],
+    "ageb_min": 36.6,
+    "ageb_max": 42.6,
+    "ageb_median": 40.1,
+    "hottest": [
+      {
+        "cvegeo": "250200043015A",
+        "lst": 42.6
+      },
+      {
+        "cvegeo": "2502000110126",
+        "lst": 41.8
+      },
+      {
+        "cvegeo": "2502000110111",
+        "lst": 41.6
+      }
+    ],
+    "platforms": [
+      "landsat-5"
+    ]
+  },
+  "weather": {
+    "hottest": {
+      "date": "1994-05-29",
+      "tmax": 43.1
+    },
+    "days_40": 12,
+    "n_days": 365
+  },
+  "green": {
+    "window": [
+      "1994-01-01",
+      "1994-12-31"
+    ],
+    "scenes_now": [
+      "1994-02-10 landsat-5",
+      "1994-02-26 landsat-5",
+      "1994-03-30 landsat-5",
+      "1994-04-15 landsat-5",
+      "1994-05-01 landsat-5",
+      "1994-06-02 landsat-5",
+      "1994-07-20 landsat-5",
+      "1994-09-06 landsat-5",
+      "1994-09-22 landsat-5",
+      "1994-10-24 landsat-5",
+      "1994-11-09 landsat-5",
+      "1994-11-25 landsat-5"
+    ],
+    "source": "Landsat",
+    "city_ndvi": 0.248,
+    "city_p_green": 22.4
+  }
+}

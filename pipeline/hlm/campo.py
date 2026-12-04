@@ -221,7 +221,7 @@ def _cropland(manifest: Manifest, agebs: list[dict], area) -> dict:
 
 
 # ---------------------------------------------------------------- SIAP
-def _siap_years() -> dict[int, str]:
+def _siap_years(last: int | None = SIAP_YEARS) -> dict[int, str]:
     """{year: csv url} of the municipal 'Cierre' files listed on SIAP's open-data page."""
     try:
         html = fetch(SIAP_PAGE, "siap_datos_abiertos_agricola.html", max_age_days=6).read_text(encoding="utf-8", errors="ignore")
@@ -232,7 +232,7 @@ def _siap_years() -> dict[int, str]:
     if not found:  # page layout changed or offline: use the known link pattern and manual copies
         found = {y: SIAP_CSV.format(y) for y in range(2003, 2100)
                  if (MANUAL / f"siap_cierre_mun_{y}.csv").exists() or (CACHE / f"siap_cierre_mun_{y}.csv").exists()}
-    return dict(sorted(found.items())[-SIAP_YEARS:])
+    return dict(sorted(found.items())[-last:] if last else sorted(found.items()))
 
 
 def _read_siap(path) -> list[dict]:
@@ -357,3 +357,29 @@ def antes_siap(manifest: Manifest, campo: dict | None) -> dict | None:
     ok = any(out["mun"].values())
     manifest.layer("antes_campo", "ok" if ok else "unavailable", ["siap_cierre_agricola"])
     return out if ok else None
+
+
+def siap_year(manifest: Manifest, year: int) -> dict:
+    """Timeline: SIAP's closing table of `year` for the municipios the town was filed under (Guasave, Ahome) and,
+    once SIAP publishes it, Juan José Ríos itself. Whole-municipio numbers, never split over zones."""
+    url = _siap_years(None).get(year)
+    if not url:
+        return {}
+    try:
+        rows = _read_siap(fetch(url, f"siap_cierre_mun_{year}.csv", max_age_days=3650, timeout=600))
+    except (SourceUnavailable, KeyError) as e:
+        print(f"  ! SIAP {year}: {e}")
+        return {}
+    if not rows or "Nomcultivo" not in rows[0]:
+        return {}
+    by_mun = defaultdict(list)
+    for r in rows:
+        by_mun[r["Idmunicipio"].strip().zfill(3)].append(r)
+    mun = {m: ({"name": n, "year": year, **_summary(by_mun[m]), "series": []} if by_mun.get(m) else None) for m, n in SIAP_MUNS.items()}
+    if not any(mun.values()):
+        return {}
+    manifest.add(Provenance(
+        id=f"siap_cierre_agricola_{year}", name=f"Cierre de la producción agrícola por municipio {year}", url=SIAP_PAGE,
+        license="Términos de Libre Uso MX", publisher="SIAP — Secretaría de Agricultura y Desarrollo Rural", vintage=str(year),
+        notes="Totales de los municipios completos tal como los publica el SIAP."))
+    return {"years": [year], "latest": year, "mun": mun}

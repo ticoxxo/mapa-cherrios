@@ -1,0 +1,294 @@
+{
+  "year": 2019,
+  "wildlife": {
+    "total": 356,
+    "placed": 344,
+    "obscured": 12,
+    "in_ageb": 1,
+    "species": 178,
+    "groups": {
+      "ave": 235,
+      "ins": 63,
+      "rep": 28,
+      "otr": 19,
+      "mam": 11
+    },
+    "top": [
+      "Águila pescadora",
+      "Paloma Alas Blancas",
+      "Pelícano café"
+    ]
+  },
+  "heat": {
+    "scenes": [
+      "2019-05-06",
+      "2019-05-22",
+      "2019-06-07",
+      "2019-06-23",
+      "2019-07-09",
+      "2019-08-10",
+      "2019-08-26",
+      "2019-09-27"
+    ],
+    "n_scenes": 8,
+    "summers": [
+      2019
+    ],
+    "ageb_min": 41.9,
+    "ageb_max": 46.9,
+    "ageb_median": 44.3,
+    "hottest": [
+      {
+        "cvegeo": "2502000010107",
+        "lst": 46.9
+      },
+      {
+        "cvegeo": "2502000010094",
+        "lst": 45.6
+      },
+      {
+        "cvegeo": "2502000010056",
+        "lst": 45.4
+      }
+    ],
+    "platforms": [
+      "landsat-8"
+    ]
+  },
+  "weather": {
+    "hottest": {
+      "date": "2019-06-29",
+      "tmax": 42.7
+    },
+    "days_40": 20,
+    "n_days": 365
+  },
+  "green": {
+    "window": [
+      "2019-01-01",
+      "2019-12-31"
+    ],
+    "scenes_now": [
+      "2019-05-24 12RYP",
+      "2019-05-24 12RXP",
+      "2019-06-23 12RYP",
+      "2019-06-28 12RXP",
+      "2019-07-03 12RXP",
+      "2019-07-03 12RYP",
+      "2019-08-17 12RXP",
+      "2019-08-25 12RYP",
+      "2019-09-06 12RYP",
+      "2019-09-26 12RXP",
+      "2019-10-24 12RXP",
+      "2019-10-26 12RYP",
+      "2019-11-15 12RYP",
+      "2019-11-15 12RXP",
+      "2019-12-13 12RXP",
+      "2019-12-30 12RYP"
+    ],
+    "source": "Sentinel-2",
+    "city_ndvi": 0.277,
+    "city_p_green": 37.9
+  },
+  "work": {
+    "edition": "2019-11",
+    "published": "2019-11",
+    "total": 1688,
+    "jobs_est": 9699,
+    "groups": {
+      "fabrica": 369,
+      "tienda": 650,
+      "oficina": 87,
+      "escuela": 115,
+      "comida": 192,
+      "taller": 275
+    },
+    "sizes": [
+      1515,
+      78,
+      58,
+      13,
+      16,
+      6,
+      2
+    ],
+    "n_big": 2,
+    "jobs_mid": [
+      3,
+      8,
+      20,
+      40,
+      75,
+      175,
+      300
+    ]
+  },
+  "water": {
+    "rights": {
+      "snapshot": "2019-10",
+      "last_registration": "2018-11-30",
+      "n": 72,
+      "n_wells": 40,
+      "n_intakes": 32,
+      "hm3": 5.7,
+      "uses": {
+        "agricola": 2.89,
+        "urbano": 2.63,
+        "industria": 0.02,
+        "ganado": 0.04,
+        "otros": 0.06
+      },
+      "aquifers": [
+        [
+          "Rio Fuerte",
+          14,
+          2.0
+        ],
+        [
+          "Rio Sinaloa",
+          26,
+          1.24
+        ]
+      ],
+      "top": [
+        [
+          "JUNTA MUNICIPAL DE AGUA POTABLE Y ALCANTARILLADO DE GUASAVE",
+          2.15
+        ],
+        [
+          "CADENA AGRICOLA S DE R L DE C V",
+          0.3
+        ],
+        [
+          "H AYUNTAMIENTO DE GUASAVE",
+          0.23
+        ],
+        [
+          "H AYUNTAMIENTO DE EL FUERTE",
+          0.1
+        ],
+        [
+          "H AYUNTAMIENTO DE AHOME",
+          0.08
+        ],
+        [
+          "JUNTA DE AGUA POTABLE Y ALCANTARILLADO DEL MUNICIPIO DE AHOME",
+          0.07
+        ],
+        [
+          "PRODUCTOS Y PROYECTOS ECOLOGICOS DE LOS MOCHIS S P R DE R L",
+          0.06
+        ],
+        [
+          "VITANOVA FRESH PRODUCE S DE R L DE C V",
+          0.05
+        ]
+      ],
+      "particular_hm3": 2.5
+    },
+    "drought": {
+      "year": 2019,
+      "n": 24,
+      "worst": 2,
+      "n_drought": 3,
+      "series": [
+        [
+          "2019-01-15",
+          0
+        ],
+        [
+          "2019-01-31",
+          0
+        ],
+        [
+          "2019-02-15",
+          0
+        ],
+        [
+          "2019-02-28",
+          0
+        ],
+        [
+          "2019-03-15",
+          0
+        ],
+        [
+          "2019-03-31",
+          0
+        ],
+        [
+          "2019-04-15",
+          1
+        ],
+        [
+          "2019-04-30",
+          1
+        ],
+        [
+          "2019-05-15",
+          1
+        ],
+        [
+          "2019-05-31",
+          1
+        ],
+        [
+          "2019-06-15",
+          2
+        ],
+        [
+          "2019-06-30",
+          2
+        ],
+        [
+          "2019-07-15",
+          2
+        ],
+        [
+          "2019-07-31",
+          1
+        ],
+        [
+          "2019-08-15",
+          1
+        ],
+        [
+          "2019-08-31",
+          1
+        ],
+        [
+          "2019-09-15",
+          0
+        ],
+        [
+          "2019-09-30",
+          0
+        ],
+        [
+          "2019-10-15",
+          0
+        ],
+        [
+          "2019-10-31",
+          0
+        ],
+        [
+          "2019-11-15",
+          1
+        ],
+        [
+          "2019-11-30",
+          0
+        ],
+        [
+          "2019-12-15",
+          0
+        ],
+        [
+          "2019-12-31",
+          0
+        ]
+      ]
+    }
+  }
+}

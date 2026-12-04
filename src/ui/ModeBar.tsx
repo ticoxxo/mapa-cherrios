@@ -1,13 +1,13 @@
 import { useEffect, useRef } from 'react'
 import { Concho, LockIcon, ModeIcon, Seal } from '../art/icons'
 import type { Skin } from '../skin'
-import type { Manifest } from '../data'
+import type { Manifest, YearSummary } from '../data'
 import type { Era } from '../era'
 import { t } from '../i18n'
 import { MODES, modeState, type ModeId } from '../modes'
 
 /** Map modes as silver conchos on a leather belt. */
-export function ModeBar({ manifest, era, mode, setMode, skin }: { manifest: Manifest; era: Era; mode: ModeId; setMode: (m: ModeId) => void; skin: Skin }) {
+export function ModeBar({ manifest, era, yi, mode, setMode, skin }: { manifest: Manifest; era: Era; yi: YearSummary | null; mode: ModeId; setMode: (m: ModeId) => void; skin: Skin }) {
   // on phones the belt scrolls sideways: keep the chosen mode in view (also when chosen with the keyboard)
   const nav = useRef<HTMLElement>(null)
   useEffect(() => {
@@ -21,10 +21,10 @@ export function ModeBar({ manifest, era, mode, setMode, skin }: { manifest: Mani
   return (
     <nav ref={nav} className="modebar" aria-label="Modos del mapa">
       {MODES.map((m, i) => {
-        const st = modeState(manifest, m.id, era)
+        const st = modeState(manifest, m.id, era, yi)
         const label = t(m.label)
         const sub = st === 'soon' ? t('soon') : st === 'unavailable' ? t('unavailable')
-          : st === 'only_antes' ? `solo en «${t('era_antes')}»` : st === 'only_municipio' ? `solo en «${t('era_municipio')}»` : ''
+          : st === 'only_antes' ? `solo en «${t('era_antes')}»` : st === 'only_municipio' ? `solo en «${t('era_municipio')}»` : st === 'no_year' ? `sin datos de ${yi?.year}` : ''
         return (
           <button
             key={m.id}

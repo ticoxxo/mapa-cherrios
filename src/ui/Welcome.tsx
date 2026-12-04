@@ -44,7 +44,7 @@ export function Welcome({ skin }: { skin: Skin }) {
                 </li>
                 <li>
                   <span className="step-icon">📅</span>
-                  <span><b>Escoge la época</b> arriba: <i>{t('era_municipio')}</i> (los barrios de hoy y datos que se actualizan) o <i>{t('era_antes')}</i> (2020, cuando era parte de Guasave, con los números del censo).</span>
+                  <span><b>Escoge el año</b> arriba, con las flechas ◀ ▶ o escribiéndolo: hoy (datos que se actualizan), 2020 (<i>{t('era_antes')}</i>, con los números del censo) o años de antes, desde los primeros censos del pueblo.</span>
                 </li>
                 <li>
                   <span className="step-icon">🗺️</span>

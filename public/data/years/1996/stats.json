@@ -1,0 +1,68 @@
+{
+  "year": 1996,
+  "heat": {
+    "scenes": [
+      "1996-05-06",
+      "1996-05-22",
+      "1996-06-07",
+      "1996-06-23",
+      "1996-08-10",
+      "1996-09-27"
+    ],
+    "n_scenes": 6,
+    "summers": [
+      1996
+    ],
+    "ageb_min": 39.7,
+    "ageb_max": 45.2,
+    "ageb_median": 42.3,
+    "hottest": [
+      {
+        "cvegeo": "2502000010094",
+        "lst": 45.2
+      },
+      {
+        "cvegeo": "2502000010056",
+        "lst": 43.7
+      },
+      {
+        "cvegeo": "2502000010060",
+        "lst": 42.8
+      }
+    ],
+    "platforms": [
+      "landsat-5"
+    ]
+  },
+  "weather": {
+    "hottest": {
+      "date": "1996-06-18",
+      "tmax": 41.5
+    },
+    "days_40": 9,
+    "n_days": 366
+  },
+  "green": {
+    "window": [
+      "1996-01-01",
+      "1996-12-31"
+    ],
+    "scenes_now": [
+      "1996-01-15 landsat-5",
+      "1996-02-16 landsat-5",
+      "1996-03-19 landsat-5",
+      "1996-04-04 landsat-5",
+      "1996-05-06 landsat-5",
+      "1996-05-22 landsat-5",
+      "1996-06-07 landsat-5",
+      "1996-08-10 landsat-5",
+      "1996-09-27 landsat-5",
+      "1996-10-13 landsat-5",
+      "1996-11-14 landsat-5",
+      "1996-11-30 landsat-5"
+    ],
+    "source": "Landsat",
+    "city_ndvi": 0.246,
+    "city_p_green": 21.3
+  }
+}

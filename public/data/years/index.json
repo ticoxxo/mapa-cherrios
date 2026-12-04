@@ -1,0 +1,1802 @@
+{
+  "first": 1930,
+  "current": 2026,
+  "antes": 2020,
+  "years": [
+    {
+      "year": 1930,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": 170,
+      "census": true,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1931,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1932,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1933,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1934,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1935,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1936,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1937,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1938,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1939,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1940,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1941,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1942,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1943,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1944,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1945,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1946,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1947,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1948,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1949,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1950,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": 222,
+      "census": true,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1951,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1952,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1953,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1954,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1955,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1956,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1957,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1958,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1959,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1960,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": 7194,
+      "census": true,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1961,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1962,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1963,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1964,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1965,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1966,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1967,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1968,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1969,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1970,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": 13233,
+      "census": true,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1971,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1972,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1973,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1974,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1975,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1976,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1977,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1978,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1979,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1980,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": 23954,
+      "census": true,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1981,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1982,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1983,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1984,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1985,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1986,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1987,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1988,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1989,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1990,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "ok",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": 26258,
+      "census": true,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1991,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1992,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "ok",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1993,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "ok",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1994,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "ok",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1995,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "ok",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": true,
+      "hitos": 0
+    },
+    {
+      "year": 1996,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "ok",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1997,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "ok",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1998,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "ok",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 1999,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "ok",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2000,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "ok",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": 28119,
+      "census": true,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2001,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "ok",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2002,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "ok",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2003,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "ok",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "partial",
+        "campo": "ok"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2004,
+      "view": "historia",
+      "modes": {
+        "wildlife": "ok",
+        "heat": "ok",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "partial",
+        "campo": "ok"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2005,
+      "view": "historia",
+      "modes": {
+        "wildlife": "ok",
+        "heat": "ok",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "partial",
+        "campo": "ok"
+      },
+      "pop": 27748,
+      "census": true,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2006,
+      "view": "historia",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "ok",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "partial",
+        "campo": "ok"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2007,
+      "view": "historia",
+      "modes": {
+        "wildlife": "ok",
+        "heat": "ok",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "partial",
+        "campo": "ok"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2008,
+      "view": "historia",
+      "modes": {
+        "wildlife": "ok",
+        "heat": "ok",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "partial",
+        "campo": "ok"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2009,
+      "view": "historia",
+      "modes": {
+        "wildlife": "ok",
+        "heat": "ok",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "partial",
+        "campo": "ok"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2010,
+      "view": "historia",
+      "modes": {
+        "wildlife": "ok",
+        "heat": "ok",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "partial",
+        "campo": "ok"
+      },
+      "pop": 27938,
+      "census": true,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2011,
+      "view": "historia",
+      "modes": {
+        "wildlife": "ok",
+        "heat": "ok",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "partial",
+        "campo": "ok"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2012,
+      "view": "historia",
+      "modes": {
+        "wildlife": "ok",
+        "heat": "ok",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "partial",
+        "campo": "ok"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2013,
+      "view": "historia",
+      "modes": {
+        "wildlife": "ok",
+        "heat": "ok",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "partial",
+        "campo": "ok"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2014,
+      "view": "historia",
+      "modes": {
+        "wildlife": "ok",
+        "heat": "ok",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "partial",
+        "campo": "ok"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2015,
+      "view": "historia",
+      "modes": {
+        "wildlife": "ok",
+        "heat": "ok",
+        "green": "ok",
+        "work": "unavailable",
+        "water": "partial",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2016,
+      "view": "historia",
+      "modes": {
+        "wildlife": "ok",
+        "heat": "ok",
+        "green": "ok",
+        "work": "ok",
+        "water": "partial",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2017,
+      "view": "historia",
+      "modes": {
+        "wildlife": "ok",
+        "heat": "ok",
+        "green": "ok",
+        "work": "ok",
+        "water": "ok",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2018,
+      "view": "historia",
+      "modes": {
+        "wildlife": "ok",
+        "heat": "ok",
+        "green": "ok",
+        "work": "ok",
+        "water": "partial",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2019,
+      "view": "historia",
+      "modes": {
+        "wildlife": "ok",
+        "heat": "ok",
+        "green": "ok",
+        "work": "ok",
+        "water": "ok",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2020,
+      "view": "antes",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": 26664,
+      "census": true,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2021,
+      "view": "municipio",
+      "modes": {
+        "wildlife": "ok",
+        "heat": "ok",
+        "green": "ok",
+        "work": "ok",
+        "water": "ok",
+        "campo": "ok"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2022,
+      "view": "municipio",
+      "modes": {
+        "wildlife": "ok",
+        "heat": "ok",
+        "green": "ok",
+        "work": "ok",
+        "water": "ok",
+        "campo": "ok"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2023,
+      "view": "municipio",
+      "modes": {
+        "wildlife": "ok",
+        "heat": "ok",
+        "green": "ok",
+        "work": "ok",
+        "water": "ok",
+        "campo": "ok"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2024,
+      "view": "municipio",
+      "modes": {
+        "wildlife": "ok",
+        "heat": "ok",
+        "green": "ok",
+        "work": "ok",
+        "water": "ok",
+        "campo": "ok"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2025,
+      "view": "municipio",
+      "modes": {
+        "wildlife": "ok",
+        "heat": "ok",
+        "green": "ok",
+        "work": "ok",
+        "water": "ok",
+        "campo": "ok"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    },
+    {
+      "year": 2026,
+      "view": "hoy",
+      "modes": {
+        "wildlife": "unavailable",
+        "heat": "unavailable",
+        "green": "unavailable",
+        "work": "unavailable",
+        "water": "unavailable",
+        "campo": "unavailable"
+      },
+      "pop": null,
+      "census": false,
+      "rejected": false,
+      "hitos": 0
+    }
+  ],
+  "breaks": {
+    "w_n": [
+      1.0,
+      4.0
+    ],
+    "lst": [
+      42.3,
+      43.8,
+      44.7,
+      45.6,
+      46.8,
+      48.4
+    ],
+    "ndvi": [
+      0.19,
+      0.219,
+      0.239,
+      0.261,
+      0.293
+    ],
+    "j_dens": [
+      330.0,
+      465.0,
+      555.0,
+      927.0,
+      2471.0
+    ]
+  },
+  "population": {
+    "years": {
+      "1930": {
+        "rows": [
+          {
+            "place": "jjr",
+            "name": "Ejido Las Vacas",
+            "parent": "Ahome",
+            "men": null,
+            "women": null,
+            "total": 170
+          }
+        ],
+        "total": 170,
+        "source": "historia_pop_1930"
+      },
+      "1950": {
+        "rows": [
+          {
+            "place": "jjr",
+            "name": "Ejido Las Vacas",
+            "parent": "Ahome",
+            "men": null,
+            "women": null,
+            "total": 222
+          }
+        ],
+        "total": 222,
+        "source": "historia_pop_1950"
+      },
+      "1960": {
+        "rows": [
+          {
+            "place": "jjr",
+            "name": "Juan Jose Rios",
+            "parent": "Guasave",
+            "men": 3690,
+            "women": 3504,
+            "total": 7194
+          }
+        ],
+        "total": 7194,
+        "source": "historia_pop_1960"
+      },
+      "1970": {
+        "rows": [
+          {
+            "place": "estero",
+            "name": "Estero Juan Jose Rios",
+            "parent": "Ahome",
+            "men": null,
+            "women": null,
+            "total": 558
+          },
+          {
+            "place": "jjr",
+            "name": "GENERAL JU A N JOSE RIOS",
+            "parent": "Guasave",
+            "men": null,
+            "women": null,
+            "total": 12675
+          }
+        ],
+        "total": 13233,
+        "source": "historia_pop_1970"
+      },
+      "1980": {
+        "rows": [
+          {
+            "place": "estero",
+            "name": "Estero Juan Jose Rios",
+            "parent": "Ahome",
+            "men": 1836,
+            "women": 1819,
+            "total": 3655
+          },
+          {
+            "place": "jjr",
+            "name": "GENERAL JU A N JOSE RIOS",
+            "parent": "Guasave",
+            "men": 10266,
+            "women": 10033,
+            "total": 20299
+          }
+        ],
+        "total": 23954,
+        "source": "historia_pop_1980"
+      },
+      "1990": {
+        "rows": [
+          {
+            "place": "estero",
+            "name": "Estero Juan Jose Rios",
+            "parent": "Ahome",
+            "men": 2132,
+            "women": 2139,
+            "total": 4271
+          },
+          {
+            "place": "jjr",
+            "name": "GENERAL JU A N JOSE RIOS",
+            "parent": "Guasave",
+            "men": 11000,
+            "women": 10987,
+            "total": 21987
+          }
+        ],
+        "total": 26258,
+        "source": "historia_pop_1990"
+      },
+      "2000": {
+        "rows": [
+          {
+            "place": "estero",
+            "name": "Estero Juan Jose Rios",
+            "parent": "Ahome",
+            "men": 2366,
+            "women": 2281,
+            "total": 4647
+          },
+          {
+            "place": "jjr",
+            "name": "GENERAL JU A N JOSE RIOS",
+            "parent": "Guasave",
+            "men": 11599,
+            "women": 11873,
+            "total": 23472
+          }
+        ],
+        "total": 28119,
+        "source": "historia_pop_2000"
+      },
+      "2005": {
+        "rows": [
+          {
+            "place": "estero",
+            "name": "Estero Juan Jose Rios",
+            "parent": "Ahome",
+            "men": 2127,
+            "women": 2153,
+            "total": 4280
+          },
+          {
+            "place": "jjr",
+            "name": "GENERAL JU A N JOSE RIOS",
+            "parent": "Guasave",
+            "men": 11489,
+            "women": 11979,
+            "total": 23468
+          }
+        ],
+        "total": 27748,
+        "source": "historia_pop_2005"
+      },
+      "2010": {
+        "rows": [
+          {
+            "place": "estero",
+            "name": "Estero Juan Jose Rios",
+            "parent": "Ahome",
+            "men": 2182,
+            "women": 2203,
+            "total": 4385
+          },
+          {
+            "place": "jjr",
+            "name": "GENERAL JU A N JOSE RIOS",
+            "parent": "Guasave",
+            "men": 11579,
+            "women": 11974,
+            "total": 23553
+          }
+        ],
+        "total": 27938,
+        "source": "historia_pop_2010"
+      },
+      "2020": {
+        "rows": [
+          {
+            "place": "estero",
+            "name": "Estero Juan Jose Rios",
+            "parent": "Ahome",
+            "men": 2115,
+            "women": 2128,
+            "total": 4243
+          },
+          {
+            "place": "jjr",
+            "name": "GENERAL JU A N JOSE RIOS",
+            "parent": "Guasave",
+            "men": 11057,
+            "women": 11364,
+            "total": 22421
+          }
+        ],
+        "total": 26664,
+        "source": "historia_pop_2020"
+      }
+    },
+    "rejected": {
+      "1995": {
+        "reason": "GENERAL JU A N JOSE RIOS (Guasave): 4,585 hombres + 2,359 mujeres = 6,944, pero el total dice 13,779",
+        "source": "https://en.www.inegi.org.mx/programas/ccpv/1995/default.html#microdata"
+      }
+    },
+    "places": {
+      "jjr": "Juan José Ríos",
+      "estero": "El Estero (Juan José Ríos)"
+    },
+    "loc2020": {
+      "jjr": "0138",
+      "estero": "0136"
+    }
+  },
+  "hitos": {}
+}

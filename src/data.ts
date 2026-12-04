@@ -1,4 +1,4 @@
-import type { Era } from './era'
+import { eraOf, viewOf, type Era, type View } from './era'
 
 // Loads the static outputs of /pipeline. Every number shown in the UI comes from these files.
 
@@ -25,24 +25,28 @@ export interface Manifest {
 
 export interface WildStats {
   total: number
-  excluded_unlicensed: number
+  excluded_unlicensed?: number
   obscured: number
   placed: number
   in_ageb: number
   species: number
   groups: Record<string, number>
-  week: { from: string; to: string; new: number; groups: Record<string, number>; top: string[]; firsts: [string, string][] }
+  /** today only */
+  week?: { from: string; to: string; new: number; groups: Record<string, number>; top: string[]; firsts: [string, string][] }
 }
 
 export interface GreenStats {
   window: [string, string]
   scenes_now: string[]
-  scenes_ago: string[]
+  scenes_ago?: string[]
   city_ndvi: number
   city_p_green: number
-  city_ndvi_ago: number | null
-  city_p_tree: number
-  n_trees: number
+  city_ndvi_ago?: number | null
+  city_p_tree?: number
+  /** today only: cartoon trees drawn */
+  n_trees?: number
+  /** past years: 'Sentinel-2' or 'Landsat' */
+  source?: string
 }
 
 export interface HeatStats {
@@ -53,6 +57,8 @@ export interface HeatStats {
   ageb_max: number
   ageb_median: number
   hottest: { cvegeo: string; lst: number }[]
+  /** past years: which Landsat satellites, e.g. ['landsat-5'] */
+  platforms?: string[]
   image?: { file: string; bounds: [number, number, number, number]; range: [number, number] }
 }
 
@@ -155,7 +161,7 @@ export interface WorkStats {
   jobs_est: number
   groups: Record<string, number>
   sizes: number[]
-  new_year: { year: string; total: number; groups: Record<string, number> }
+  new_year?: { year: string; total: number; groups: Record<string, number> }
   n_big: number
   jobs_mid: number[]
 }
@@ -279,6 +285,50 @@ async function getJSON<T>(name: string): Promise<T | null> {
   }
 }
 
+/** Línea del tiempo: what each year has (public/data/years/index.json, see pipeline/hlm/years.py). */
+export interface YearSummary {
+  year: number
+  view: View
+  /** per data mode: 'ok', 'partial' (Agua with only the drought monitor) or 'unavailable' */
+  modes: Record<string, 'ok' | 'partial' | 'unavailable'>
+  /** census population of the town that year (null: no census on file, or it did not add up) */
+  pop: number | null
+  census: boolean
+  /** a census row exists but its numbers do not add up: shown as "sin datos" */
+  rejected: boolean
+  hitos: number
+}
+/** One locality in one census, exactly as published. null = not published. */
+export interface PopRow {
+  place: 'jjr' | 'estero'
+  name: string
+  parent: string
+  men: number | null
+  women: number | null
+  total: number | null
+}
+export interface Hito { date: string | null; text: string; source: string }
+export interface YearIndex {
+  first: number
+  current: number
+  antes: number
+  years: YearSummary[]
+  /** colour breaks shared by every past year */
+  breaks: { w_n?: number[]; lst?: number[]; ndvi?: number[]; j_dens?: number[] }
+  population: {
+    years: Record<string, { rows: PopRow[]; total: number | null; source: string }>
+    rejected: Record<string, { reason: string; source: string }>
+    places: Record<string, string>
+    /** 2020 census locality of each place (to put the circles where the town is) */
+    loc2020: Record<string, string>
+  }
+  hitos: Record<string, Hito[]>
+}
+/** NASA POWER summary of a past year. */
+export interface YearWeather { hottest: { date: string; tmax: number }; days_40: number; n_days: number }
+/** Agua of a past year: the drought reports of that year (the REPDA part has the usual shape). */
+export interface DroughtYear { year: number; n: number; worst: number; n_drought: number; series: [string, number][] }
+
 export interface CoreData {
   era: Era
   /** folder of this view's files: '' (municipio) or 'antes/' */
@@ -288,20 +338,89 @@ export interface CoreData {
   realms: GeoJSON.FeatureCollection
   agebs: GeoJSON.FeatureCollection
   chronicle: Chronicle | null
+  /** the year on screen */
+  year: number
+  view: View
+  /** folder of that year's point files ('years/1990/'), '' for today */
+  ydir: string
+  index: YearIndex | null
+  /** past years only: NASA POWER and drought summaries of that year */
+  yearWeather?: YearWeather | null
+  yearDrought?: DroughtYear | null
 }
 
-/** The manifest and La Gaceta are shared; zones, territorios and numbers come from the view's folder. */
-export async function loadCore(era: Era): Promise<CoreData> {
+/** Fields that belong to the live data modes: past years replace all of them (absent = null, never 0). */
+const YEAR_FIELD = /^(w_|j_|lst$|ndvi|p_green$|p_tree$|a_n$|a_vol$|c_crop$)/
+
+export const loadIndex = () => getJSON<YearIndex>('years/index.json')
+
+/** A year is offered only if something real is on file for it: today, 2020, a census that adds up, a cited hito,
+ *  or at least one mode with that year's data. */
+export const hasYearData = (y: YearSummary) =>
+  y.view === 'hoy' || y.view === 'antes' || y.pop != null || y.hitos > 0 || Object.values(y.modes).some(s => s !== 'unavailable')
+
+/** The years the picker offers, oldest first. */
+export const dataYears = (index: YearIndex | null) => (index?.years ?? []).filter(hasYearData)
+
+/** The closest year with data (ties go to the earlier year); null when the index is missing. */
+export function nearestDataYear(index: YearIndex | null, year: number): number | null {
+  let best: number | null = null
+  for (const s of dataYears(index)) if (best == null || Math.abs(s.year - year) < Math.abs(best - year)) best = s.year
+  return best
+}
+
+/** The manifest and La Gaceta are shared; zones, territorios and numbers come from the view's folder.
+ *  A past year (other than 2020) uses today's zones with that year's numbers merged in. */
+export async function loadCore(wanted: number | null, index: YearIndex | null): Promise<CoreData> {
+  const manifest = await getJSON<Manifest>('manifest.json')
+  if (!manifest) throw new Error('core data missing — run the pipeline')
+  const current = index?.current ?? new Date(manifest.generated).getFullYear()
+  const first = index?.first ?? 2020
+  // out of range → today; a year with nothing on file (an old link to 1951) → the closest year that has data
+  const inRange = wanted == null || wanted > current || wanted < first ? current : wanted
+  const year = inRange === current || !index ? inRange : (nearestDataYear(index, inRange) ?? current)
+  const view = viewOf(year, current)
+  const era = eraOf(view)
   const dir = era === 'antes' ? 'antes/' : ''
-  const [manifest, stats, realms, agebs, chronicle] = await Promise.all([
-    getJSON<Manifest>('manifest.json'),
+  const past = view === 'municipio' || view === 'historia'
+  const ydir = past ? `years/${year}/` : ''
+  const [stats, realms, agebs, chronicle, ystats, zones] = await Promise.all([
     getJSON<Stats>(dir + 'stats.json'),
     getJSON<GeoJSON.FeatureCollection>(dir + 'realms.geojson'),
     getJSON<GeoJSON.FeatureCollection>(dir + 'agebs.geojson'),
     getJSON<Chronicle>('chronicle.json'),
+    past ? getJSON<Partial<Stats> & { weather?: YearWeather; water?: { rights: WaterStats['rights']; drought: DroughtYear | null } }>(ydir + 'stats.json') : null,
+    past ? getJSON<Record<string, Record<string, unknown>>>(ydir + 'zones.json') : null,
   ])
-  if (!manifest || !stats || !realms || !agebs) throw new Error('core data missing — run the pipeline')
-  return { era, dir, manifest, stats, realms, agebs, chronicle }
+  if (!stats || !realms || !agebs) throw new Error('core data missing — run the pipeline')
+  if (!past) return { era, dir, manifest, stats, realms, agebs, chronicle, year, view, ydir, index }
+
+  const ys = ystats ?? {}
+  const z = zones ?? {}
+  const merged: GeoJSON.FeatureCollection = {
+    ...agebs,
+    features: agebs.features.map(f => {
+      const p = { ...(f.properties as Record<string, unknown>) }
+      for (const k of Object.keys(p)) if (YEAR_FIELD.test(k)) p[k] = null
+      Object.assign(p, z[p.cvegeo as string] ?? {})
+      return { ...f, properties: p }
+    }),
+  }
+  const yStats: Stats = {
+    ...stats,
+    breaks: { ...stats.breaks, ...(index?.breaks ?? {}) },
+    wildlife: (ys.wildlife as WildStats | undefined) ?? null,
+    heat: ys.heat ?? null,
+    green: (ys.green as GreenStats | undefined) ?? null,
+    work: ys.work ?? null,
+    water: ys.water?.rights ? { rights: ys.water.rights, drought: null } : null,
+    campo: ys.campo ?? null,
+    weather: null,
+  }
+  return {
+    era, dir, manifest, stats: yStats, realms, agebs: merged, chronicle, year, view, ydir, index,
+    yearWeather: ys.weather ?? null, yearDrought: ys.water?.drought ?? null,
+  }
 }
 
 export const dataUrl = (name: string) => new URL(BASE + name, window.location.href).toString()

@@ -1,0 +1,553 @@
+{
+  "year": 2022,
+  "wildlife": {
+    "total": 214,
+    "placed": 195,
+    "obscured": 19,
+    "in_ageb": 1,
+    "species": 134,
+    "groups": {
+      "ins": 79,
+      "rep": 15,
+      "ave": 96,
+      "otr": 21,
+      "mam": 3
+    },
+    "top": [
+      "Colibrí pico ancho norteño",
+      "Iguana verde",
+      "Garza Nocturna Corona Negra"
+    ]
+  },
+  "heat": {
+    "scenes": [
+      "2022-05-06",
+      "2022-05-14",
+      "2022-05-22",
+      "2022-05-30",
+      "2022-07-01",
+      "2022-07-09",
+      "2022-08-02",
+      "2022-09-11",
+      "2022-09-27"
+    ],
+    "n_scenes": 9,
+    "summers": [
+      2022
+    ],
+    "ageb_min": 41.9,
+    "ageb_max": 46.4,
+    "ageb_median": 44.9,
+    "hottest": [
+      {
+        "cvegeo": "2502000010056",
+        "lst": 46.4
+      },
+      {
+        "cvegeo": "2502000010037",
+        "lst": 45.6
+      },
+      {
+        "cvegeo": "2502000010022",
+        "lst": 45.5
+      }
+    ],
+    "platforms": [
+      "landsat-8",
+      "landsat-9"
+    ],
+    "image": {
+      "file": "years/2022/heat.png",
+      "bounds": [
+        -109.13,
+        25.44,
+        -108.64,
+        25.96
+      ],
+      "range": [
+        29.0,
+        52.0
+      ]
+    }
+  },
+  "weather": {
+    "hottest": {
+      "date": "2022-05-28",
+      "tmax": 41.6
+    },
+    "days_40": 9,
+    "n_days": 365
+  },
+  "green": {
+    "window": [
+      "2022-01-01",
+      "2022-12-31"
+    ],
+    "scenes_now": [
+      "2022-07-12 12RYP",
+      "2022-07-20 12RXP",
+      "2022-08-06 12RYP",
+      "2022-08-06 12RXP",
+      "2022-09-15 12RXP",
+      "2022-09-30 12RYP",
+      "2022-10-25 12RXP",
+      "2022-10-30 12RYP",
+      "2022-11-17 12RYP",
+      "2022-11-24 12RXP",
+      "2022-12-02 12RXP",
+      "2022-12-24 12RYP"
+    ],
+    "source": "Sentinel-2",
+    "city_ndvi": 0.286,
+    "city_p_green": 39.8
+  },
+  "work": {
+    "edition": "2022-11",
+    "published": "2022-11",
+    "total": 1712,
+    "jobs_est": 9508,
+    "groups": {
+      "fabrica": 360,
+      "tienda": 681,
+      "oficina": 91,
+      "escuela": 117,
+      "comida": 187,
+      "taller": 276
+    },
+    "sizes": [
+      1542,
+      74,
+      57,
+      20,
+      11,
+      7,
+      1
+    ],
+    "n_big": 1,
+    "jobs_mid": [
+      3,
+      8,
+      20,
+      40,
+      75,
+      175,
+      300
+    ]
+  },
+  "water": {
+    "rights": {
+      "snapshot": "2022-09",
+      "last_registration": "2018-11-30",
+      "n": 72,
+      "n_wells": 40,
+      "n_intakes": 32,
+      "hm3": 5.7,
+      "uses": {
+        "agricola": 2.89,
+        "urbano": 2.63,
+        "industria": 0.02,
+        "ganado": 0.04,
+        "otros": 0.06
+      },
+      "aquifers": [
+        [
+          "Rio Fuerte",
+          14,
+          2.0
+        ],
+        [
+          "Rio Sinaloa",
+          26,
+          1.24
+        ]
+      ],
+      "top": [
+        [
+          "JUNTA MUNICIPAL DE AGUA POTABLE Y ALCANTARILLADO DE GUASAVE",
+          2.15
+        ],
+        [
+          "CADENA AGRICOLA, S. DE R.L. DE C.V.",
+          0.3
+        ],
+        [
+          "H. AYUNTAMIENTO DE GUASAVE",
+          0.23
+        ],
+        [
+          "H. AYUNTAMIENTO DE EL FUERTE",
+          0.1
+        ],
+        [
+          "H. AYUNTAMIENTO DE AHOME",
+          0.08
+        ],
+        [
+          "JUNTA DE AGUA POTABLE Y ALCANTARILLADO DEL MUNICIPIO DE AHOME",
+          0.07
+        ],
+        [
+          "PRODUCTOS Y PROYECTOS ECOLOGICOS DE LOS MOCHIS, S.P.R. DE R.L.",
+          0.06
+        ],
+        [
+          "VITANOVA FRESH PRODUCE, S. DE R.L. DE C.V.",
+          0.05
+        ]
+      ],
+      "particular_hm3": 2.5
+    },
+    "drought": {
+      "year": 2022,
+      "n": 24,
+      "worst": 2,
+      "n_drought": 8,
+      "series": [
+        [
+          "2022-01-15",
+          1
+        ],
+        [
+          "2022-01-31",
+          1
+        ],
+        [
+          "2022-02-15",
+          0
+        ],
+        [
+          "2022-02-28",
+          1
+        ],
+        [
+          "2022-03-15",
+          1
+        ],
+        [
+          "2022-03-31",
+          2
+        ],
+        [
+          "2022-04-15",
+          2
+        ],
+        [
+          "2022-04-30",
+          2
+        ],
+        [
+          "2022-05-15",
+          2
+        ],
+        [
+          "2022-05-31",
+          2
+        ],
+        [
+          "2022-06-15",
+          2
+        ],
+        [
+          "2022-06-30",
+          2
+        ],
+        [
+          "2022-07-15",
+          0
+        ],
+        [
+          "2022-07-31",
+          0
+        ],
+        [
+          "2022-08-15",
+          0
+        ],
+        [
+          "2022-08-31",
+          0
+        ],
+        [
+          "2022-09-15",
+          0
+        ],
+        [
+          "2022-09-30",
+          0
+        ],
+        [
+          "2022-10-15",
+          0
+        ],
+        [
+          "2022-10-31",
+          0
+        ],
+        [
+          "2022-11-15",
+          0
+        ],
+        [
+          "2022-11-30",
+          0
+        ],
+        [
+          "2022-12-15",
+          1
+        ],
+        [
+          "2022-12-31",
+          2
+        ]
+      ]
+    }
+  },
+  "campo": {
+    "siap": {
+      "years": [
+        2022
+      ],
+      "latest": 2022,
+      "mun": {
+        "020": null,
+        "011": {
+          "name": "Guasave",
+          "year": 2022,
+          "totals": {
+            "sem": 156596,
+            "cos": 156596,
+            "sin": 0,
+            "val": 12572211964,
+            "riego": 156596,
+            "oi": 141254,
+            "pv": 13284,
+            "per": 2058
+          },
+          "n_crops": 28,
+          "crops": [
+            [
+              "Maíz grano",
+              92139,
+              92139,
+              0,
+              1152503,
+              "Tonelada",
+              7855890620,
+              100
+            ],
+            [
+              "Frijol",
+              22864,
+              22864,
+              0,
+              44903,
+              "Tonelada",
+              903736939,
+              100
+            ],
+            [
+              "Garbanzo grano",
+              13733,
+              13733,
+              0,
+              30890,
+              "Tonelada",
+              656212085,
+              100
+            ],
+            [
+              "Sorgo grano",
+              13385,
+              13385,
+              0,
+              88054,
+              "Tonelada",
+              553794456,
+              100
+            ],
+            [
+              "Papa",
+              3124,
+              3124,
+              0,
+              109538,
+              "Tonelada",
+              838902167,
+              100
+            ],
+            [
+              "Trigo grano",
+              1677,
+              1677,
+              0,
+              10682,
+              "Tonelada",
+              90316948,
+              100
+            ],
+            [
+              "Tomate verde",
+              1604,
+              1604,
+              0,
+              41878,
+              "Tonelada",
+              277115910,
+              100
+            ],
+            [
+              "Alfalfa verde",
+              1160,
+              1160,
+              0,
+              84918,
+              "Tonelada",
+              39447642,
+              100
+            ],
+            [
+              "Tomate rojo (jitomate)",
+              1116,
+              1116,
+              0,
+              63408,
+              "Tonelada",
+              349034883,
+              100
+            ],
+            [
+              "Chile verde",
+              1033,
+              1033,
+              0,
+              42591,
+              "Tonelada",
+              582754754,
+              100
+            ]
+          ],
+          "series": []
+        },
+        "001": {
+          "name": "Ahome",
+          "year": 2022,
+          "totals": {
+            "sem": 190533,
+            "cos": 190422,
+            "sin": 0,
+            "val": 15002500971,
+            "riego": 182353,
+            "oi": 158936,
+            "temporal": 8180,
+            "pv": 19423,
+            "per": 12174
+          },
+          "n_crops": 39,
+          "crops": [
+            [
+              "Maíz grano",
+              82268,
+              82268,
+              0,
+              1044733,
+              "Tonelada",
+              7314764265,
+              100
+            ],
+            [
+              "Trigo grano",
+              37393,
+              37393,
+              0,
+              243052,
+              "Tonelada",
+              2034186193,
+              100
+            ],
+            [
+              "Frijol",
+              22544,
+              22544,
+              0,
+              42182,
+              "Tonelada",
+              847687600,
+              89
+            ],
+            [
+              "Mango",
+              7603,
+              7502,
+              0,
+              93088,
+              "Tonelada",
+              439202765,
+              100
+            ],
+            [
+              "Sorgo grano",
+              7245,
+              7245,
+              0,
+              48407,
+              "Tonelada",
+              302184200,
+              100
+            ],
+            [
+              "Papa",
+              6320,
+              6320,
+              0,
+              211756,
+              "Tonelada",
+              1738942611,
+              100
+            ],
+            [
+              "Semilla de maíz grano",
+              3734,
+              3734,
+              0,
+              16307,
+              "Tonelada",
+              207012960,
+              100
+            ],
+            [
+              "Cártamo",
+              3729,
+              3729,
+              0,
+              5599,
+              "Tonelada",
+              44792000,
+              100
+            ],
+            [
+              "Ajonjolí",
+              3200,
+              3200,
+              0,
+              2250,
+              "Tonelada",
+              50400000,
+              0
+            ],
+            [
+              "Alfalfa verde",
+              3083,
+              3083,
+              0,
+              154889,
+              "Tonelada",
+              117027363,
+              100
+            ]
+          ],
+          "series": []
+        }
+      }
+    }
+  }
+}

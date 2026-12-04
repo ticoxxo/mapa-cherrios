@@ -848,3 +848,67 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .era-locs { margin: 0 0 8px; padding-left: 18px; }
 .era-locs li { margin: 2px 0; }
 [data-skin='sencillo'] .era-banner .era-jump { border-color: var(--acento); color: var(--acento); border-radius: 6px; }
+
+/* ---------- línea del tiempo: selector de año ---------- */
+.year-picker { position: relative; flex: none; }
+.year-toggle .year-step { padding: 4px 7px; font-size: 11px; }
+.year-toggle .year-step:disabled { opacity: .35; cursor: default; }
+.year-toggle .year-now { min-width: 64px; font-variant-numeric: tabular-nums; }
+.year-today { font-weight: 500; font-size: .85em; opacity: .8; }
+.year-pop {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 30; width: 340px; max-width: calc(100vw - 32px);
+  color: var(--ink); text-shadow: none;
+}
+.year-pop .card-body { padding: 12px 14px; font-size: 14px; }
+.year-search { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: 13px; }
+.year-search input {
+  font: inherit; font-weight: 500; font-size: 16px; /* 16px: no zoom-in on phones */
+  padding: 7px 10px; border: 1px solid var(--ink-2, #555); border-radius: 6px; background: #fff; color: #1f2933; width: 100%; box-sizing: border-box;
+}
+.year-msg { margin: 6px 0 8px !important; font-size: 12.5px; min-height: 1.2em; color: var(--ink-2, inherit); }
+.year-list { list-style: none; margin: 0; padding: 0 2px 0 0; max-height: min(48vh, 360px); overflow-y: auto; }
+.year-decade { margin-bottom: 8px; }
+.year-decade-name { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; opacity: .75; margin: 2px 0 4px; }
+.year-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.year-opt {
+  position: relative; font: inherit; font-size: 13px; font-variant-numeric: tabular-nums; padding: 6px 0; border-radius: 5px; cursor: pointer;
+  border: 1px solid rgba(0, 0, 0, .25); background: rgba(255, 255, 255, .55); color: inherit;
+}
+.year-opt.empty { opacity: .45; border-style: dashed; }
+.year-opt:hover { background: #fff; }
+.year-opt.on { background: var(--ink); color: var(--papel); border-color: var(--ink); opacity: 1; }
+.year-mark.census { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #8f3e31; vertical-align: middle; }
+.year-opt .year-mark.census { position: absolute; left: 4px; top: 4px; }
+.year-opt .year-mark.hito { position: absolute; right: 3px; top: 0; font-size: 10px; }
+.year-key { margin: 6px 0 0 !important; }
+@media (max-width: 760px) {
+  .year-toggle .year-step { padding: 3px 5px; }
+  .year-toggle .year-now { min-width: 0; }
+  .year-today { display: none; }
+  .year-pop { position: fixed; top: 64px; left: 16px; right: 16px; width: auto; max-width: none; }
+}
+[data-skin='sencillo'] .year-opt { border-color: var(--linea); background: #fff; }
+[data-skin='sencillo'] .year-opt.on { background: var(--acento); border-color: var(--acento); color: #fff; }
+[data-skin='sencillo'] .year-search input { border-color: var(--linea); }
+[data-skin='atlas'] .year-opt.on { background: var(--chile); border-color: var(--chile); }
+
+/* "El año" card and its population chart */
+.year-note h4 { margin: 10px 0 4px; font-size: 14px; }
+.year-note .card-body { max-height: min(60vh, 520px); overflow-y: auto; }
+.year-hito { padding: 6px 8px; border-left: 3px solid var(--chile); background: rgba(255, 255, 255, .35); }
+.year-facts { margin: 0 0 8px; padding-left: 18px; }
+.year-facts li { margin-bottom: 4px; }
+.pop-chart { margin: 8px 0; }
+.pop-chart svg { display: block; width: 100%; height: auto; color: var(--ink); }
+.pop-chart text { fill: currentColor; font-family: var(--f-ui); }
+.pop-chart .pop-bar { cursor: pointer; }
+.pop-chart .pop-bar:hover rect:not([fill='transparent']):not([fill='none']) { opacity: .8; }
+.pop-chart figcaption .sw { display: inline-block; width: 10px; height: 10px; vertical-align: middle; }
+.link-btn { border: 0; padding: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.pop-label {
+  display: flex; flex-direction: column; align-items: center; pointer-events: none; text-align: center; line-height: 1.15;
+  color: var(--ink); text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 6px #fff; font-family: var(--f-ui);
+}
+.pop-label b { font-size: 15px; }
+.pop-label span { font-size: 11.5px; max-width: 140px; }
+.pop-label.hidden { display: none; }

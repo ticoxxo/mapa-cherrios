@@ -5,7 +5,7 @@ type Ev =
   | { event: 'abrir_barrio'; barrio: string; territorio: string }
   | { event: 'ver_ficha_punto'; tipo: 'animal' | 'negocio' | 'pozo'; grupo: string }
   | { event: 'cambio_estilo'; estilo: string }
-  | { event: 'cambio_epoca'; epoca: string }
+  | { event: 'cambio_anio'; anio: number; vista: string }
 
 export function track(e: Ev) {
   const w = window as unknown as { dataLayer?: unknown[] }

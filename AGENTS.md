@@ -5,18 +5,27 @@ look), built only from real, open data. Static site (Vite + React + MapLibre) fe
 writes `public/data/`. A GitHub Action refreshes the data weekly and redeploys to Cloudflare.
 Forked from Hermosillo: El Mapa Vivo (jmsalcido/mapa-hermosillo).
 
-## Two views ("épocas")
+## Línea del tiempo (one year at a time)
 
 Juan José Ríos was part of Guasave (and El Estero part of Ahome) until the 2021 decree created municipio
-25-020. INEGI re-keyed every AGEB, so 2020 numbers cannot be joined to today's zones. The app has a switch
-next to the style switch (`src/era.ts`, `?era=antes`, localStorage `jjr-era`):
+25-020. INEGI re-keyed every AGEB, so 2020 numbers cannot be joined to today's zones. The HUD has a **year picker**
+next to the style switch (`src/ui/YearPicker.tsx`, state in `src/era.ts`, `?anio=1990`, localStorage `jjr-anio`;
+old `?era=antes` links open 2020): ◀ year ▶ plus a list with a box to type a year. Years run from the first census
+on file (**1930**, Ejido Las Vacas) to today, but **only years with data are offered** (`data.ts → hasYearData`: a census
+that adds up, a cited hito, or a mode with that year's data); ◀ ▶ skip empty years, and a typed or linked empty year
+(`?anio=1951`) goes to the nearest year with data.
 
-- **Municipio** (default, `public/data/`): Marco Geoestadístico 2025 zones of 25-020 + every live layer
-  (Fauna, Calor, Verde, Chamba, Agua, Campo). Census-based modes (Gente, Bienestar) show "solo en «Antes de ser
-  Municipio»"; never fill them with re-apportioned 2020 numbers.
-- **Antes de ser Municipio** (`public/data/antes/`): Marco Geoestadístico 2020 (census edition, state
-  shapefile zip) for Guasave 011-0138 + Ahome 001-0136, with Censo 2020 and CONAPO / CONEVAL 2020. Only
-  modes in `ANTES_MODES` (Territorio, Gente, Bienestar, and Campo with only the SIAP tables of Guasave / Ahome); live modes say "solo en «Municipio»".
+- **Current year** (default, `public/data/`): Marco Geoestadístico 2025 zones of 25-020 + every live layer
+  (Fauna, Calor, Verde, Chamba, Agua, Campo) and La Gaceta. Census-based modes (Gente, Bienestar) say
+  "solo en «Antes de ser Municipio»"; never fill them with re-apportioned 2020 numbers.
+- **2020 = «Antes de ser Municipio»** (`public/data/antes/`): Marco Geoestadístico 2020 (census edition) for
+  Guasave 011-0138 + Ahome 001-0136, with Censo 2020 and CONAPO / CONEVAL 2020. Only modes in `ANTES_MODES`.
+- **Other past years** (`public/data/years/<Y>/`, built by `pipeline/hlm/years.py`): today's zones with that
+  year's numbers merged in (`zones.json`), only for the modes that really have data that year
+  (`years/index.json → modes`); every other mode says "Sin datos de <año>" with a jump to the nearest year that
+  has it. Before 2020 (`historia`) the town's census population is drawn as circles (owner's census file, see
+  `pipeline/manual/poblacion_historica.csv`). Past years use one set of colour breaks (`index.json → breaks`) so
+  colours compare across years. Never interpolate between census years.
 
 ## Non-negotiable rules
 
@@ -66,6 +75,11 @@ npm run dev                 # Vite on http://localhost:5178 (see .claude/launch.
 npm run build               # tsc -b && vite build → dist/
 npm run data                # full pipeline (= uv run --directory pipeline python -m hlm.run)
 
+# línea del tiempo: missing past years are built by every full run; frozen years are skipped
+uv run --directory pipeline python -m hlm.run --years-only               # only build missing years + index
+uv run --directory pipeline python -m hlm.run --years-only --years 1990,2023   # rebuild those years
+python -m hlm.historia --import "<carpeta con los .xlsx>"                # (from pipeline/) re-import census workbooks
+
 # faster partial runs; skipped data modes KEEP last run's numbers (see run.py → _carry_over)
 uv run --directory pipeline python -m hlm.run --skip blocks,streets,osm
 uv run --directory pipeline python -m hlm.run --skip blocks,streets,osm,wildlife,heat,green,water,campo   # only Chamba
@@ -74,7 +88,7 @@ uv run --directory pipeline python -m hlm.run --skip blocks,streets,osm,wildlife
 npm run build && CLOUDFLARE_ACCOUNT_ID=<vinc account id> npx wrangler deploy
 ```
 
-The full run builds both views (`run.py → build_antes`). Run the pipeline with `--directory pipeline` (not `--project pipeline`): the `hlm` package must be importable.
+The full run builds today, 2020 (`run.py → build_antes`) and any missing past year (`years.build_years`; `--no-years` skips it). Run the pipeline with `--directory pipeline` (not `--project pipeline`): the `hlm` package must be importable.
 There is no test suite; verify with `npm run build`, a pipeline run, and the app in a browser.
 
 ## Layout
@@ -95,6 +109,8 @@ pipeline/hlm/      Python pipeline (uv project in pipeline/)
   water.py         Agua — CONAGUA REPDA water rights (Zenodo copy) + SMN drought monitor
   campo.py         Campo — INEGI USV Serie VII farmland + ESA WorldCover cropland + SIAP cierre agrícola
   chronicle.py     La Gaceta: weekly snapshot (history.json) + entries (chronicle.json)
+  historia.py      census population since 1930 (manual CSV, validated) + hitos (cited milestones)
+  years.py         línea del tiempo: public/data/years/<Y>/ and years/index.json (each module's build_year())
   run.py           orchestration, stats.json, manifest.json
 pipeline/manual/   hand-downloaded sources (trimmed CONAPO/CONEVAL CSVs are committed)
 public/data/       pipeline output served by the site (committed)
@@ -106,11 +122,11 @@ src/
   describe.ts      plain-language one-line description of a barrio
   analytics.ts     dataLayer events for Google Tag Manager
   skin.ts          skin state (sencillo | norteno | atlas): ?skin=, localStorage, <html data-skin>
-  era.ts           view state (municipio | antes): ?era=, localStorage jjr-era, ANTES_MODES
+  era.ts           year state (?anio=, localStorage jjr-anio), view of a year (hoy | municipio | antes | historia), ANTES_MODES
   atlasNames.ts    invented realm names + Spanish glosses for the Atlas skin
   map/             MapView (layers, lazy loading, crossfade, interaction), base style
   art/             SVG art: heraldry, landmark tokens, critters, trees, business icons, portrait
-  ui/              Ledger (HUD), ModeBar, Legend, Tooltip, ProvincePanel (ficha), Chronicle, cards, Welcome
+  ui/              Ledger (HUD), YearPicker, ModeBar, Legend, Tooltip, ProvincePanel (ficha), Chronicle, YearNote, cards, Welcome
 ```
 
 ## Adding or changing a map mode
@@ -157,6 +173,14 @@ Follow the existing pattern (Fauna / Calor / Verde / Chamba are good templates):
   `nube.agricultura.gob.mx` (the old `*.siap.gob.mx` hosts no longer resolve).
 - **INEGI USV Serie VII**: INEGI's page only offers it through a JavaScript catalogue; `campo.py` reads CONABIO's
   unchanged copy of the national shapefile (317 MB zip, cached for years). A committed clip is the fallback.
+- **Timeline years are frozen**: a year with `years/<Y>/stats.json` is not rebuilt unless named in `--years`.
+  Satellite years are slow (Landsat back to 1984, Sentinel-2 from 2017, ≤ 12 clear scenes per year, read in
+  parallel); composites are cached in `.cache/heat_comp_<Y>_<Y>.npz` / `ndvi_year_<Y>.npz`.
+- **Historic DENUE editions** live at `masiva/denue/<YYYY>_<MM>/denue_25_<MMYY>_csv.zip` (probed, cached in
+  `.cache/denue_editions.json`); editions before 2021 file the town under Guasave / Ahome, so past years keep
+  businesses by the 2025 outline and place them in zones by coordinates.
+- **Census file rows must add up** (hombres + mujeres = total) or `historia.py` leaves that year out (1995 today);
+  2020 must equal the Censo 2020 locality totals or the run aborts.
 - REPDA releases file wells under the old municipio codes: `water.py` keeps points by the 2025 municipio
   outline, not by `CLAVE DE MUNICIPIO`.
 
@@ -169,7 +193,7 @@ Repo secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, optional `PC_SDK_
 ## Analytics
 
 Google Tag Manager `GTM-P3XKB934` in `index.html` (skipped on localhost) → GA4. Custom dataLayer events:
-`cambio_modo`, `abrir_barrio`, `ver_ficha_punto` (tipo animal | negocio | pozo), `cambio_estilo`, `cambio_epoca` (see `src/analytics.ts`).
+`cambio_modo`, `abrir_barrio`, `ver_ficha_punto` (tipo animal | negocio | pozo), `cambio_estilo`, `cambio_anio` (anio, vista) (see `src/analytics.ts`).
 
 ## Commits
 

@@ -100,14 +100,27 @@ def _read(z: zipfile.ZipFile, name: str):
     return csv.reader(io.TextIOWrapper(z.open(n), encoding="utf-8-sig", newline=""))
 
 
-def _repda(manifest: Manifest, agebs: list[dict], area) -> dict:
+def _repda_in_year(year: int) -> tuple:
+    """The last REPDA release of `year` in the Zenodo record, or SourceUnavailable when that year has none."""
+    meta = json.loads(fetch(ZENODO, "repda_zenodo_record.json", max_age_days=6).read_text(encoding="utf-8"))
+    snaps = sorted(f["key"] for f in meta.get("files", []) if re.fullmatch(rf"REPDA_{year}-\d{{2}}\.zip", f["key"]))
+    if not snaps:
+        raise SourceUnavailable(f"no REPDA release in {year}")
+    key = snaps[-1]
+    url = next(f["links"]["self"] for f in meta["files"] if f["key"] == key)
+    return fetch(url, key, max_age_days=3650, timeout=600), key[6:13], meta
+
+
+def _repda(manifest: Manifest, agebs: list[dict], area, year: int | None = None, out=None, pid="conagua_repda") -> dict:
+    out = out or OUT / "water.json"
     try:
-        path, snap, meta = _latest_repda()
+        path, snap, meta = _latest_repda() if year is None else _repda_in_year(year)
     except (SourceUnavailable, KeyError, StopIteration, json.JSONDecodeError) as e:
         print(f"  ! REPDA unavailable: {e}")
-        manifest.add(Provenance(id="conagua_repda", name="REPDA (títulos de agua)", url=ZENODO_PAGE,
-                                license="Términos de Libre Uso MX", publisher="CONAGUA", vintage="?",
-                                status="unavailable", notes=str(e)))
+        if year is None:
+            manifest.add(Provenance(id=pid, name="REPDA (títulos de agua)", url=ZENODO_PAGE,
+                                    license="Términos de Libre Uso MX", publisher="CONAGUA", vintage="?",
+                                    status="unavailable", notes=str(e)))
         return {}
 
     z = zipfile.ZipFile(path)
@@ -128,10 +141,12 @@ def _repda(manifest: Manifest, agebs: list[dict], area) -> dict:
                        ("ANEXOS_SUPERFICIALES.csv", 1), ("ANEXOS_SUPERFICIALES_DTTOS.csv", 1)):
         rows = _read(z, name)
         h = [_plain(x) for x in next(rows)]
+        if "CLAVE DE ESTADO" not in h and "ESTADO" in h:  # some releases (e.g. 2023-09) call the state code just ESTADO
+            h[h.index("ESTADO")] = "CLAVE DE ESTADO"
         col = {k: h.index(k) for k in ("CLAVE DE ESTADO", "CLAVE DE MUNICIPIO", "VOLUMEN ANUAL EN M3", "GRADOS LATITUD",
                                          "MINUTOS LATITUD", "SEGUNDOS LATITUD", "GRADOS LONGITUD", "MINUTOS LONGITUD",
                                          "SEGUNDOS LONGITUD") if k in h}
-        if "CLAVE DE MUNICIPIO" not in col:
+        if "CLAVE DE MUNICIPIO" not in col or "CLAVE DE ESTADO" not in col:
             continue  # this release's surface-district file has no municipio: cannot be placed safely
         i_aq = h.index("NOMBRE DE ACUIFERO HOMOLOGADO") if "NOMBRE DE ACUIFERO HOMOLOGADO" in h else None
         i_src = h.index("FUENTE DE ABASTECIMIENTO") if "FUENTE DE ABASTECIMIENTO" in h else None
@@ -149,7 +164,7 @@ def _repda(manifest: Manifest, agebs: list[dict], area) -> dict:
                         "src": _plain(r[i_src]).lower() if i_src is not None else None, "district": name.endswith("DTTOS.csv")})
 
     if not pts:
-        manifest.add(Provenance(id="conagua_repda", name="REPDA (títulos de agua)", url=ZENODO_PAGE,
+        manifest.add(Provenance(id=pid, name="REPDA (títulos de agua)", url=ZENODO_PAGE,
                                 license="Términos de Libre Uso MX", publisher="CONAGUA", vintage=snap,
                                 status="unavailable", notes=f"no rows inside municipio {CVE_MUN}"))
         return {}
@@ -186,7 +201,7 @@ def _repda(manifest: Manifest, agebs: list[dict], area) -> dict:
         rows.append([lon, lat, p["kind"], USES.index(p["use"]), round(p["vol"]), aq_names.index(p["aq"]) if p["aq"] else -1,
                      p["holder"].strip() if named else "", p["date"][:4], 1 if p["district"] else 0])
     rows.sort(key=lambda r: -r[4])  # biggest first: they win symbol collisions on the map
-    write_json(OUT / "water.json", {"uses": USES, "kinds": KINDS, "aquifers": aq_names,
+    write_json(out, {"uses": USES, "kinds": KINDS, "aquifers": aq_names,
                                     "cols": ["lon", "lat", "k", "u", "v", "aq", "h", "y", "d"], "rows": rows})
     for a in agebs:
         n, v = per.get(a["cvegeo"], (0, 0.0))
@@ -195,7 +210,7 @@ def _repda(manifest: Manifest, agebs: list[dict], area) -> dict:
     last_reg = max((p["date"] for p in pts if p["date"]), default="")
     total = sum(p["vol"] for p in pts)
     manifest.add(Provenance(
-        id="conagua_repda", name="REPDA — Registro Público de Derechos de Agua", url=ZENODO_PAGE,
+        id=pid, name="REPDA — Registro Público de Derechos de Agua", url=ZENODO_PAGE,
         license="Términos de Libre Uso MX (datos de CONAGUA); documentación del archivo CC BY 4.0",
         publisher="CONAGUA (copia íntegra en Zenodo, Gómez-Arias y Moctezuma)",
         vintage=f"corte {snap} (último registro {last_reg})",
@@ -212,7 +227,22 @@ def _repda(manifest: Manifest, agebs: list[dict], area) -> dict:
     }
 
 
-def _drought(manifest: Manifest) -> dict:
+def _drought_series(manifest: Manifest) -> list:
+    """Every report of the municipal drought table: [[iso date, level 0–5], …] (empty when unavailable)."""
+    d = _drought(manifest, full=True)
+    return d.get("all", []) if d else []
+
+
+def drought_year(series: list, year: int) -> dict:
+    """Summary of the reports dated in `year`: worst level and how many reports had some drought (D1+)."""
+    rs = [lv for d, lv in series if d.startswith(str(year))]
+    if not rs:
+        return {}
+    return {"year": year, "n": len(rs), "worst": max(rs), "n_drought": sum(lv >= 2 for lv in rs),
+            "series": [[d, lv] for d, lv in series if d.startswith(str(year))]}
+
+
+def _drought(manifest: Manifest, full: bool = False) -> dict:
     try:
         path = fetch(SMN_URL, "smn_sequia_municipios.xlsx", max_age_days=6)
         import openpyxl
@@ -250,7 +280,8 @@ def _drought(manifest: Manifest) -> dict:
         notes="Cada 15 días desde 2003. Celda vacía = sin sequía (según la hoja NOTAS del archivo)."))
     print(f"  drought: {DROUGHT[cur[1]]} on {cur[0]} (since {since}), {len(series)} reports")
     return {"date": cur[0], "level": cur[1], "since": since, "worst_year": max(last_year) if last_year else None,
-            "worst_ever": worst, "series": series[-72:]}  # last ~3 years for the sparkline
+            "worst_ever": worst, "series": series[-72:],  # last ~3 years for the sparkline
+            **({"all": series} if full else {})}
 
 
 def build_water(manifest: Manifest, agebs: list[dict], area) -> dict:
@@ -262,3 +293,16 @@ def build_water(manifest: Manifest, agebs: list[dict], area) -> dict:
     srcs = [s for s, ok in (("conagua_repda", rights), ("smn_sequia", drought)) if ok]
     manifest.layer("water", "ok" if rights and drought else "partial", srcs)
     return {"rights": rights or None, "drought": drought or None}
+
+
+def build_year(manifest: Manifest, agebs: list[dict], area, year: int, out_dir, drought_all: list) -> tuple[dict, dict]:
+    """Timeline: the last REPDA release published in `year` (if any) and that year's drought reports."""
+    # `agebs` are the timeline's own copies: a_n / a_vol written here never reach today's files
+    rights = _repda(manifest, agebs, area, year=year, out=out_dir / "water.json", pid=f"conagua_repda_{year}")
+    fields = {a["cvegeo"]: {"a_n": a["a_n"], "a_vol": a["a_vol"]} for a in agebs} if rights else {}
+    if not rights and (out_dir / "water.json").exists():
+        (out_dir / "water.json").unlink()
+    drought = drought_year(drought_all, year)
+    if not rights and not drought:
+        return {}, {}
+    return fields, {"rights": rights or None, "drought": drought or None}

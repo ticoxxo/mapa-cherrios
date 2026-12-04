@@ -1,0 +1,69 @@
+{
+  "year": 2002,
+  "heat": {
+    "scenes": [
+      "2002-05-07",
+      "2002-06-08",
+      "2002-06-24",
+      "2002-07-02",
+      "2002-08-19",
+      "2002-09-12"
+    ],
+    "n_scenes": 6,
+    "summers": [
+      2002
+    ],
+    "ageb_min": 44.8,
+    "ageb_max": 52.7,
+    "ageb_median": 50.2,
+    "hottest": [
+      {
+        "cvegeo": "250200001008A",
+        "lst": 52.7
+      },
+      {
+        "cvegeo": "2502000010056",
+        "lst": 51.5
+      },
+      {
+        "cvegeo": "2502000010075",
+        "lst": 51.5
+      }
+    ],
+    "platforms": [
+      "landsat-5",
+      "landsat-7"
+    ]
+  },
+  "weather": {
+    "hottest": {
+      "date": "2002-07-03",
+      "tmax": 41.2
+    },
+    "days_40": 11,
+    "n_days": 365
+  },
+  "green": {
+    "window": [
+      "2002-01-01",
+      "2002-12-31"
+    ],
+    "scenes_now": [
+      "2002-01-07 landsat-7",
+      "2002-01-31 landsat-5",
+      "2002-02-08 landsat-7",
+      "2002-05-07 landsat-5",
+      "2002-06-08 landsat-5",
+      "2002-06-24 landsat-5",
+      "2002-07-02 landsat-7",
+      "2002-08-19 landsat-7",
+      "2002-10-14 landsat-5",
+      "2002-11-07 landsat-7",
+      "2002-11-15 landsat-5",
+      "2002-12-09 landsat-7"
+    ],
+    "source": "Landsat",
+    "city_ndvi": 0.242,
+    "city_p_green": 20.8
+  }
+}

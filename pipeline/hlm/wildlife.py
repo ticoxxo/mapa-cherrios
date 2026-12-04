@@ -156,3 +156,40 @@ def build_wildlife(manifest: Manifest, agebs: list[dict]) -> dict:
     print(f"  wildlife: {len(licensed):,} licensed, {len(placed):,} placed, {stats['in_ageb']:,} in AGEBs, "
           f"{stats['week']['new']} new this week")
     return stats
+
+
+def build_year(agebs: list[dict], year: int) -> tuple[dict, dict]:
+    """Timeline: research-grade observations MADE in `year` (observed_on), from the same cached download.
+    Returns ({cvegeo: fields}, stats). Points are not rewritten: the app filters wildlife.geojson by date."""
+    try:
+        obs = _download()
+    except RuntimeError as e:
+        print(f"  ! wildlife {year}: {e}")
+        return {}, {}
+    y = str(year)
+    licensed = [o for o in obs if o["license"] and (o["observed"] or "")[:4] == y]
+    if not licensed:
+        return {}, {}
+    placed = [o for o in licensed if not o["obscured"] and o["lat"] is not None]
+    precise = [o for o in placed if o["acc"] is None or o["acc"] <= MAX_ACCURACY_M]
+    grp = lambda o: GROUP.get(o["iconic"], "otr")  # noqa: E731
+    name = lambda o: o["common"] or o["sci"]  # noqa: E731
+    tree = STRtree([a["geom"] for a in agebs])
+    per = defaultdict(list)
+    for o in precise:
+        hits = tree.query(Point(o["lon"], o["lat"]), predicate="intersects")
+        if len(hits):
+            per[int(hits[0])].append(o)
+    fields = {}
+    for i, a in enumerate(agebs):
+        lst = per.get(i, [])
+        gc = Counter(grp(o) for o in lst)
+        sp = Counter(name(o) for o in lst if o["rank"] in ("species", "subspecies", "variety"))
+        fields[a["cvegeo"]] = {"w_n": len(lst), "w_sp": len(sp), **{f"w_{g}": gc.get(g, 0) for g in GROUPS},
+                               "w_top": "|".join(f"{k}:{v}" for k, v in sp.most_common(3)) or None}
+    species = Counter(name(o) for o in licensed if o["rank"] in ("species", "subspecies"))
+    stats = {"total": len(licensed), "placed": len(placed), "obscured": sum(o["obscured"] for o in licensed),
+             "in_ageb": sum(len(v) for v in per.values()),
+             "species": len({o["taxon_id"] for o in licensed if o["rank"] in ("species", "subspecies")}),
+             "groups": dict(Counter(grp(o) for o in licensed)), "top": [k for k, _ in species.most_common(3)]}
+    return fields, stats

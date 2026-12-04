@@ -33,12 +33,27 @@ interface Props {
 
 export function Legend({ data, mode, wealthPrimary, groups, setGroups, workGroups, setWorkGroups, waterUses, setWaterUses }: Props) {
   const [open, setOpen] = useState(window.innerWidth > 760)
-  const st = modeState(data.manifest, mode, data.era)
+  const yi = data.index?.years.find(y => y.year === data.year) ?? null
+  const st = modeState(data.manifest, mode, data.era, yi)
   const antes = data.era === 'antes'
+  // a past year on today's zones (línea del tiempo): that year's numbers, the same colour breaks for every year
+  const past = data.view === 'municipio' || data.view === 'historia'
+  const Y = data.year
+  const census = past ? data.index?.population.years[String(Y)] : undefined
 
   let body: React.ReactNode = null
   let source = ''
-  if (mode === 'realm') {
+  if ((mode === 'realm' || mode === 'people') && data.view === 'historia') {
+    body = (
+      <>
+        <p><b>¿Cuánta gente vivía aquí en {Y}?</b> {census
+          ? 'Cada círculo es un pueblo; entre más grande, más gente (el mismo tamaño en todos los años).'
+          : `No hay censo de ${Y} en el mapa: los círculos salen en los años con censo.`}</p>
+        <p className="legend-note">Las zonas de colores son las de hoy (INEGI 2025); en {Y} el pueblo era parte de {census?.rows.map(r => r.parent).filter((v, i, a) => a.indexOf(v) === i).join(' y ') || 'Guasave y Ahome'}.</p>
+      </>
+    )
+    source = census ? `Censo de ${Y} (${data.manifest.sources[census.source]?.publisher ?? 'ver fuente'}) · INEGI, Marco Geoestadístico 2025` : 'INEGI, Marco Geoestadístico 2025'
+  } else if (mode === 'realm') {
     body = (
       <>
         <p>Cada color es un <b>{t('territory').toLowerCase()}</b>: un pedazo del pueblo. Acércate para ver cada barrio y, más de cerca, cada manzana.</p>
@@ -79,18 +94,22 @@ export function Legend({ data, mode, wealthPrimary, groups, setGroups, workGroup
     const n = (data.stats.breaks.ndvi ?? []).length + 1
     body = (
       <>
-        <p><b>¿Qué tan verde está cada barrio?</b> Más verde, más plantas vivas. Medido desde satélite en los últimos 30 días.</p>
+        <p><b>¿Qué tan verde está cada barrio?</b> Más verde, más plantas vivas. {past ? `Medido desde satélite: lo típico de todo ${Y}.` : 'Medido desde satélite en los últimos 30 días.'}</p>
         <Swatches rows={[...GREEN_RAMP.slice(0, n).map((c, i) => ({ c, label: GREEN_PLAIN[i] })), { c: NO_DATA, label: t('no_data') }]} />
-        <p className="legend-sub legend-tree">
-          <span dangerouslySetInnerHTML={{ __html: treeSVG(26) }} />
-          Los arbolitos marcan dónde el satélite ve árboles. Entre más verdes están hoy, más grande el dibujo.
-        </p>
+        {!past && (
+          <p className="legend-sub legend-tree">
+            <span dangerouslySetInnerHTML={{ __html: treeSVG(26) }} />
+            Los arbolitos marcan dónde el satélite ve árboles. Entre más verdes están hoy, más grande el dibujo.
+          </p>
+        )}
         <p className="legend-note">
-          No es un conteo de árboles (aquí no hay uno público): es lo que se ve desde el espacio. Hoy se ve verde el {fmt(g.city_p_green)}% de la ciudad.
+          {past ? <>Los colores usan la misma escala en todos los años, para poder comparar. En {Y} se veía verde el {fmt(g.city_p_green)}% de las zonas.</>
+            : <>No es un conteo de árboles (aquí no hay uno público): es lo que se ve desde el espacio. Hoy se ve verde el {fmt(g.city_p_green)}% de la ciudad.</>}
         </p>
       </>
     )
-    source = 'Satélites Sentinel-2 (Copernicus) y mapa de cobertura ESA WorldCover 2021'
+    source = past ? `Satélites ${g.source === 'Landsat' ? 'Landsat (USGS/NASA)' : 'Sentinel-2 (Copernicus)'}: ${g.scenes_now.length} pasadas despejadas de ${Y}`
+      : 'Satélites Sentinel-2 (Copernicus) y mapa de cobertura ESA WorldCover 2021'
   } else if (mode === 'heat' && st === 'ok' && data.stats.heat) {
     const h = data.stats.heat
     const b = data.stats.breaks.lst ?? []
@@ -103,11 +122,12 @@ export function Legend({ data, mode, wealthPrimary, groups, setGroups, workGroup
         <Swatches rows={[...rows, { c: NO_DATA, label: t('no_data') }]} />
         <p className="legend-note">
           Es la temperatura del <b>suelo y los techos</b>, no del aire: por eso pasa de 50 °C. Los barrios con árboles y riego son más frescos.
-          Las olitas marcan los 3 barrios más calientes.
+          Las olitas marcan los 3 barrios más calientes.{past && ' Los colores usan la misma escala en todos los años.'}
         </p>
       </>
     )
-    source = `Satélites Landsat 8 y 9 (USGS/NASA): ${h.n_scenes} días despejados de mayo a septiembre, ${h.summers[0]}–${h.summers[h.summers.length - 1]}`
+    const sats = h.platforms?.length ? h.platforms.map(p => p.replace('landsat-', '')).join(', ').replace(/, ([^,]*)$/, ' y $1') : '8 y 9'
+    source = `Satélites Landsat ${sats} (USGS/NASA): ${h.n_scenes} días despejados de mayo a septiembre, ${h.summers[0] === h.summers[h.summers.length - 1] ? h.summers[0] : `${h.summers[0]}–${h.summers[h.summers.length - 1]}`}`
   } else if (mode === 'wildlife' && st === 'ok') {
     const b = data.stats.breaks.w_n ?? []
     const counts = data.stats.wildlife?.groups ?? {}
@@ -121,7 +141,7 @@ export function Legend({ data, mode, wealthPrimary, groups, setGroups, workGroup
       ...b.map((v, i) => ({ c: WILD_RAMP[Math.min(i + 1, WILD_RAMP.length - 1)], label: i === b.length - 1 ? `${fmt(v)} o más` : v + 1 === b[i + 1] ? fmt(v) : `${fmt(v)} a ${fmt(b[i + 1] - 1)}` }))]
     body = (
       <>
-        <p><b>¿Dónde ha visto animales la gente?</b> Cada dibujito es un animal que alguien fotografió. Los que brincan son de esta semana.</p>
+        <p><b>¿Dónde {past ? `vio animales la gente en ${Y}` : 'ha visto animales la gente'}?</b> Cada dibujito es un animal que alguien fotografió{past ? ` en ${Y}` : '. Los que brincan son de esta semana'}.</p>
         <div className="chips" role="group" aria-label="Qué animales mostrar">
           {GROUPS.map(g => (
             <button key={g} className={`chip${groups.has(g) ? ' on' : ''}`} aria-pressed={groups.has(g)} onClick={() => toggle(g)}>
@@ -130,7 +150,7 @@ export function Legend({ data, mode, wealthPrimary, groups, setGroups, workGroup
             </button>
           ))}
         </div>
-        <p className="legend-sub">Color del barrio: cuántos animales se han reportado ahí.</p>
+        <p className="legend-sub">Color del barrio: cuántos animales se {past ? `reportaron ahí en ${Y}` : 'han reportado ahí'}.</p>
         <Swatches rows={rows} />
         <p className="legend-note">Ojo: enseña dónde la gente toma fotos, no cuántos animales hay. Los animales en peligro no se ponen donde se vieron, para protegerlos.</p>
       </>
@@ -165,6 +185,39 @@ export function Legend({ data, mode, wealthPrimary, groups, setGroups, workGroup
       </>
     )
     source = `Directorio de negocios DENUE del INEGI, edición ${w.edition.slice(5)}/${w.edition.slice(0, 4)}`
+  } else if (mode === 'water' && st === 'ok' && past) {
+    const r = data.stats.water?.rights ?? null
+    const d = data.yearDrought
+    const date = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' })
+    body = (
+      <>
+        {d && (
+          <div className="drought">
+            <p>
+              <b>¿Hubo sequía en {Y}?</b>{' '}
+              <span className={`pill${d.worst >= 4 ? ' light' : ''}`} style={{ background: DROUGHT_RAMP[d.worst] }}>{DROUGHT_PLAIN[d.worst]}</span>
+              {' '}fue lo peor del año{d.n_drought ? ` (${fmt(d.n_drought)} de ${fmt(d.n)} reportes con sequía)` : ''}.
+            </p>
+            <svg className="drought-spark" viewBox={`0 0 ${d.series.length * 4} 22`} preserveAspectRatio="none" role="img" aria-label={`Sequía en ${PLACE} durante ${Y}`}>
+              {d.series.map(([day, lv], i) => (
+                <rect key={day} x={i * 4} y={22 - 4 - lv * 3.6} width={3.2} height={4 + lv * 3.6} fill={DROUGHT_RAMP[lv]}>
+                  <title>{`${date(day)}: ${DROUGHT_PLAIN[lv]}`}</title>
+                </rect>
+              ))}
+            </svg>
+          </div>
+        )}
+        {r ? (
+          <>
+            <p><b>¿Quién tenía el agua?</b> Cada dibujito es un pozo (redondo) o una toma (cuadrada) con permiso de CONAGUA en el corte de {r.snapshot.slice(5)}/{r.snapshot.slice(0, 4)}.</p>
+            <p className="legend-note">Permiso para sacar <b>{fmt(r.hm3)} millones de m³</b> al año en el municipio de hoy. Es lo que permiten los títulos, no lo que se mide.</p>
+          </>
+        ) : (
+          <p className="legend-note">No hay un corte del registro de pozos (REPDA) de {Y}; solo el Monitor de Sequía.</p>
+        )}
+      </>
+    )
+    source = [r && `CONAGUA, REPDA (corte ${r.snapshot.slice(5)}/${r.snapshot.slice(0, 4)})`, d && `Monitor de Sequía de México (SMN), ${Y}`].filter(Boolean).join(' · ')
   } else if (mode === 'water' && st === 'ok' && data.stats.water) {
     const { rights: r, drought: d } = data.stats.water
     const b = data.stats.breaks.p_tinaco ?? []
@@ -227,6 +280,16 @@ export function Legend({ data, mode, wealthPrimary, groups, setGroups, workGroup
     )
     source = [r && `CONAGUA, Registro Público de Derechos de Agua (corte ${r.snapshot.slice(5)}/${r.snapshot.slice(0, 4)})`,
       d && `Monitor de Sequía de México (SMN), ${date(d.date)}`, b.length > 0 && 'Censo 2020 del INEGI (tinacos)'].filter(Boolean).join(' · ')
+  } else if (mode === 'campo' && st === 'ok' && past) {
+    const s = data.stats.campo?.siap
+    body = s ? (
+      <>
+        <p><b>¿Qué se sembró en {Y}?</b> El SIAP cuenta las siembras de {PLACE} dentro de Guasave (y las de El Estero dentro de Ahome).</p>
+        <SiapPicker siap={s} muns={['020', '011', '001']} />
+        <p className="legend-note">Son cifras de <b>todo el municipio</b>, no solo de {PLACE}. No se pueden repartir por zona ni por parcela.</p>
+      </>
+    ) : <p className="legend-unavailable"><strong>{t('no_data')}.</strong></p>
+    source = s ? `SIAP, Cierre de la producción agrícola ${Y}` : 'SIAP'
   } else if (mode === 'campo' && st === 'ok' && antes) {
     // «Antes de ser Municipio»: SIAP still counts the town inside Guasave and Ahome — whole-municipio tables
     const s = data.stats.campo?.siap

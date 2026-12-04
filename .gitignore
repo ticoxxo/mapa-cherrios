@@ -26,6 +26,8 @@ pipeline/manual/*
 !pipeline/manual/grs_ageb_2020.csv
 !pipeline/manual/siap_cierre_mun_*.csv
 !pipeline/manual/usv7_25020.geojson
+!pipeline/manual/poblacion_historica.csv
+!pipeline/manual/hitos.csv
 
 # public/data/ IS committed: it is the site's data and the weekly Action updates it.
 

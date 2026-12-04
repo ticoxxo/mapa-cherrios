@@ -1,0 +1,67 @@
+{
+  "year": 1999,
+  "heat": {
+    "scenes": [
+      "1999-05-15",
+      "1999-05-31",
+      "1999-06-16",
+      "1999-07-18",
+      "1999-09-04"
+    ],
+    "n_scenes": 5,
+    "summers": [
+      1999
+    ],
+    "ageb_min": 44.6,
+    "ageb_max": 49.7,
+    "ageb_median": 47.3,
+    "hottest": [
+      {
+        "cvegeo": "2502000010094",
+        "lst": 49.7
+      },
+      {
+        "cvegeo": "2502000010075",
+        "lst": 48.7
+      },
+      {
+        "cvegeo": "2502000010056",
+        "lst": 48.1
+      }
+    ],
+    "platforms": [
+      "landsat-5"
+    ]
+  },
+  "weather": {
+    "hottest": {
+      "date": "1999-06-18",
+      "tmax": 42.7
+    },
+    "days_40": 10,
+    "n_days": 365
+  },
+  "green": {
+    "window": [
+      "1999-01-01",
+      "1999-12-31"
+    ],
+    "scenes_now": [
+      "1999-01-07 landsat-5",
+      "1999-01-23 landsat-5",
+      "1999-03-12 landsat-5",
+      "1999-03-28 landsat-5",
+      "1999-05-15 landsat-5",
+      "1999-05-31 landsat-5",
+      "1999-10-14 landsat-7",
+      "1999-10-22 landsat-5",
+      "1999-11-23 landsat-5",
+      "1999-12-01 landsat-7",
+      "1999-12-09 landsat-5",
+      "1999-12-17 landsat-7"
+    ],
+    "source": "Landsat",
+    "city_ndvi": 0.209,
+    "city_p_green": 9.3
+  }
+}

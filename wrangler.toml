@@ -1,5 +1,5 @@
-# Cloudflare Workers static assets (account "vinc").
-# Deploy: npm run build && CLOUDFLARE_ACCOUNT_ID=<vinc id> npx wrangler deploy
+# Cloudflare Workers static assets (free plan).
+# Deploy: npm run build && CLOUDFLARE_ACCOUNT_ID=<your account id> npx wrangler deploy
 name = "mapa-cherrios"
 compatibility_date = "2026-11-26"
 

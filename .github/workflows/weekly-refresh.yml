@@ -60,7 +60,7 @@ jobs:
             echo "push attempt $i failed; retrying"; sleep $((i * 10))
           done
           exit 1
-      # Publish to Cloudflare (Workers static assets, account "vinc"). Needs two repo secrets:
+      # Publish to Cloudflare (Workers static assets, free plan). Needs two repo secrets:
       # CLOUDFLARE_API_TOKEN (template "Edit Cloudflare Workers") and CLOUDFLARE_ACCOUNT_ID.
       - uses: actions/setup-node@v4
         with:

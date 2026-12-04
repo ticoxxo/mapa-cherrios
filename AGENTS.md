@@ -84,8 +84,8 @@ python -m hlm.historia --import "<carpeta con los .xlsx>"                # (from
 uv run --directory pipeline python -m hlm.run --skip blocks,streets,osm
 uv run --directory pipeline python -m hlm.run --skip blocks,streets,osm,wildlife,heat,green,water,campo   # only Chamba
 
-# deploy (Cloudflare Workers static assets, account "vinc")
-npm run build && CLOUDFLARE_ACCOUNT_ID=<vinc account id> npx wrangler deploy
+# deploy (Cloudflare Workers static assets, free plan)
+npm run build && CLOUDFLARE_ACCOUNT_ID=<your account id> npx wrangler deploy
 ```
 
 The full run builds today, 2020 (`run.py → build_antes`) and any missing past year (`years.build_years`; `--no-years` skips it). Run the pipeline with `--directory pipeline` (not `--project pipeline`): the `hlm` package must be importable.

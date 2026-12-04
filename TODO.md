@@ -9,8 +9,8 @@ Steps to finish when the site goes live at `cherrios.jalmeida.dev`.
 - [ ] In GTM, add a **Google tag** with that `G-…` ID, trigger **All Pages**.
 - [ ] Add the app's custom events (pushed to `dataLayer` by `src/analytics.ts`):
   - [ ] One **Custom Event** trigger per name: `cambio_modo`, `abrir_barrio`, `ver_ficha_punto`,
-        `cambio_estilo`, `cambio_epoca` (or one trigger with regex
-        `^(cambio_modo|abrir_barrio|ver_ficha_punto|cambio_estilo|cambio_epoca)$`).
+        `cambio_estilo`, `cambio_anio` (or one trigger with regex
+        `^(cambio_modo|abrir_barrio|ver_ficha_punto|cambio_estilo|cambio_anio)$`).
   - [ ] **Data Layer Variables** for the event parameters you want (check `src/analytics.ts` for the
         names, e.g. `tipo` on `ver_ficha_punto`).
   - [ ] A **GA4 Event** tag with event name `{{Event}}`, sending those parameters, fired by the trigger(s).
@@ -27,10 +27,12 @@ Steps to finish when the site goes live at `cherrios.jalmeida.dev`.
       (worker name `mapa-cherrios`, see `wrangler.toml`).
 - [ ] Attach the custom domain `cherrios.jalmeida.dev` to the worker (Workers → mapa-cherrios →
       Settings → Domains & Routes), with `jalmeida.dev` on Cloudflare DNS.
-- [ ] Update the account name/comment in `wrangler.toml` and `AGENTS.md` (still say "vinc").
 
 ## GitHub Action (weekly refresh)
 
+- [ ] Merge `rename-mapa-cherrios` into `main` and push (scheduled runs only use the default branch, and
+      the workflow commits data to `main`).
+- [ ] Settings → Actions → General: Actions enabled, workflow permissions **Read and write**.
 - [ ] Add repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
       (optional `PC_SDK_SUBSCRIPTION_KEY` for Planetary Computer).
 - [ ] Keep the repo **public** so Actions minutes stay free.

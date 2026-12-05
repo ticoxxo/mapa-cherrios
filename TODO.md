@@ -36,7 +36,7 @@ The site is live at `cherrios.jalmeida.dev` (custom domain set in `wrangler.toml
 - [x] Add repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
       (optional `PC_SDK_SUBSCRIPTION_KEY` for Planetary Computer).
 - [x] Keep the repo **public** so Actions minutes stay free.
-- [ ] Run the workflow once by hand (Actions → weekly refresh → Run workflow) to check it deploys.
+- [x] Run the workflow once by hand (Actions → weekly refresh → Run workflow) to check it deploys.
 
 ## Verify
 
@@ -46,5 +46,5 @@ The site is live at `cherrios.jalmeida.dev` (custom domain set in `wrangler.toml
 
 ## Data
 
-- [ ] "Verde" showed "Datos no disponibles": one HTTP 502 from Planetary Computer in the 2026-12-04 run, and
-      `heat._json` did not retry. Retries added; confirm Verde is back after the next run.
+- [x] "Verde" showed "Datos no disponibles": the `esa-worldcover` token API answers 502 to GitHub's runners,
+      and `green.py` asked for it before checking its cache. Fixed (retries + token only without cache); back since 2026-12-05.

@@ -1,6 +1,6 @@
 # TODO — hosting and analytics setup
 
-Steps to finish when the site goes live at `cherrios.jalmeida.dev`.
+The site is live at `cherrios.jalmeida.dev` (custom domain set in `wrangler.toml`). Still to do: analytics.
 
 ## Google Tag Manager (container `GTM-P3XKB934`, already in `index.html`)
 
@@ -22,20 +22,20 @@ Steps to finish when the site goes live at `cherrios.jalmeida.dev`.
 
 ## Cloudflare (Workers static assets, free plan)
 
-- [ ] `npx wrangler login` (or create an API token with "Edit Cloudflare Workers" permissions).
-- [ ] `npm run build`, then `CLOUDFLARE_ACCOUNT_ID=<your account id> npx wrangler deploy`
+- [x] `npx wrangler login` (or create an API token with "Edit Cloudflare Workers" permissions).
+- [x] `npm run build`, then `CLOUDFLARE_ACCOUNT_ID=<your account id> npx wrangler deploy`
       (worker name `mapa-cherrios`, see `wrangler.toml`).
-- [ ] Attach the custom domain `cherrios.jalmeida.dev` to the worker (Workers → mapa-cherrios →
-      Settings → Domains & Routes), with `jalmeida.dev` on Cloudflare DNS.
+- [x] Attach the custom domain `cherrios.jalmeida.dev` to the worker (Workers → mapa-cherrios → Domains;
+      also in `wrangler.toml → routes`), with `jalmeida.dev` on Cloudflare DNS.
 
 ## GitHub Action (weekly refresh)
 
-- [ ] Merge `rename-mapa-cherrios` into `main` and push (scheduled runs only use the default branch, and
+- [x] Merge `rename-mapa-cherrios` into `main` and push (scheduled runs only use the default branch, and
       the workflow commits data to `main`).
-- [ ] Settings → Actions → General: Actions enabled, workflow permissions **Read and write**.
-- [ ] Add repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
+- [x] Settings → Actions → General: Actions enabled, workflow permissions **Read and write**.
+- [x] Add repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
       (optional `PC_SDK_SUBSCRIPTION_KEY` for Planetary Computer).
-- [ ] Keep the repo **public** so Actions minutes stay free.
+- [x] Keep the repo **public** so Actions minutes stay free.
 - [ ] Run the workflow once by hand (Actions → weekly refresh → Run workflow) to check it deploys.
 
 ## Verify

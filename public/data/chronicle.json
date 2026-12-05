@@ -11,6 +11,22 @@
     {
       "week": "2026-W49",
       "date": "2026-12-05",
+      "kind": "green_year",
+      "title": "¿Qué tan verde está la ciudad?",
+      "es": "La ciudad está igual de verde que en estas mismas fechas del año pasado. Donde más bajó: Comarca del Oriente (-4%). Donde más subió: Bachoco (+5%).",
+      "source": "Satélites Sentinel-2 (Copernicus)"
+    },
+    {
+      "week": "2026-W49",
+      "date": "2026-12-05",
+      "kind": "green_week",
+      "title": "El verde esta semana",
+      "es": "Esta semana el verde bajó 3% en Comarca del Oriente.",
+      "source": "Satélites Sentinel-2 (Copernicus)"
+    },
+    {
+      "week": "2026-W49",
+      "date": "2026-12-05",
       "kind": "weather",
       "title": "El calor de la semana",
       "es": "El día más caliente de la semana fue el miércoles 25 de noviembre, con 33 °C de máxima. Casi igual que la semana pasada.",
@@ -31,14 +47,6 @@
       "title": "Los más vistos",
       "es": "Lo más fotografiado esta semana: Mariposa diamantina brillante, Zopilote aura, Stagmomantis montana sinaloae.",
       "source": "iNaturalist"
-    },
-    {
-      "week": "2026-W49",
-      "date": "2026-11-30",
-      "kind": "green_year",
-      "title": "¿Qué tan verde está la ciudad?",
-      "es": "La ciudad está 2% más verde que en estas mismas fechas del año pasado. Donde más bajó: Comarca del Oriente (-2%). Donde más subió: Bachoco (+7%).",
-      "source": "Satélites Sentinel-2 (Copernicus)"
     },
     {
       "week": "2026-W48",

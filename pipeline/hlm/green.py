@@ -100,11 +100,16 @@ def _ndvi_composite(start: dt.date, end: dt.date, transform, w, h, token: str, i
             return np.nanmedian(np.stack(stack), axis=0).astype("float32"), used
 
 
-def _worldcover(transform10, w10, h10, token: str):
+def _worldcover(transform10, w10, h10, token):
+    """WorldCover 2021 on the 10 m grid. `token` is a SAS token or a function that returns one; a function is only
+    called when the cache is missing (the weekly run reuses the cache, and the esa-worldcover token API has answered
+    502 to GitHub's runners for days at a time)."""
     import rasterio
     cache = CACHE / "worldcover_2021_10m.npy"
     if cache.exists():
         return np.load(cache)
+    if callable(token):
+        token = token()
     items = [f for f in _search("esa-worldcover", dt.date(2021, 1, 1), dt.date(2021, 12, 31)) if "2021" in f["id"]]
     lc = np.zeros((h10, w10), dtype="uint8")
     with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR"):
@@ -140,7 +145,7 @@ def build_green(manifest: Manifest, agebs: list[dict]) -> dict:
         ago, used_ago = _ndvi_composite(start.replace(year=start.year - 1), end.replace(year=end.year - 1), T, w, h,
                                         tok("sentinel-2-l2a"))
         T10, w10, h10 = _grid(10.0)
-        lc = _worldcover(T10, w10, h10, tok("esa-worldcover"))
+        lc = _worldcover(T10, w10, h10, lambda: tok("esa-worldcover"))  # token only if the cache is missing
     except Exception as e:  # noqa: BLE001
         p_s2.status, p_s2.notes = "unavailable", str(e)
         manifest.add(p_s2)

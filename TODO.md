@@ -1,24 +1,24 @@
 # TODO — hosting and analytics setup
 
-The site is live at `cherrios.jalmeida.dev` (custom domain set in `wrangler.toml`). Still to do: analytics.
+The site is live at `cherrios.jalmeida.dev` (custom domain set in `wrangler.toml`), with GA4 `G-1PM5T2RCLY` through GTM.
 
 ## Google Tag Manager (container `GTM-P3XKB934`, already in `index.html`)
 
-- [ ] Create a GA4 property at analytics.google.com and a **Web** data stream for `cherrios.jalmeida.dev`;
+- [x] Create a GA4 property at analytics.google.com and a **Web** data stream for `cherrios.jalmeida.dev`;
       copy its Measurement ID (`G-…`).
-- [ ] In GTM, add a **Google tag** with that `G-…` ID, trigger **All Pages**.
-- [ ] Add the app's custom events (pushed to `dataLayer` by `src/analytics.ts`):
-  - [ ] One **Custom Event** trigger per name: `cambio_modo`, `abrir_barrio`, `ver_ficha_punto`,
+- [x] In GTM, add a **Google tag** with that `G-…` ID, trigger **All Pages**.
+- [x] Add the app's custom events (pushed to `dataLayer` by `src/analytics.ts`):
+  - [x] One **Custom Event** trigger per name: `cambio_modo`, `abrir_barrio`, `ver_ficha_punto`,
         `cambio_estilo`, `cambio_anio` (or one trigger with regex
         `^(cambio_modo|abrir_barrio|ver_ficha_punto|cambio_estilo|cambio_anio)$`).
-  - [ ] **Data Layer Variables** for the event parameters you want (check `src/analytics.ts` for the
+  - [x] **Data Layer Variables** for the event parameters you want (check `src/analytics.ts` for the
         names, e.g. `tipo` on `ver_ficha_punto`).
-  - [ ] A **GA4 Event** tag with event name `{{Event}}`, sending those parameters, fired by the trigger(s).
-  - [ ] Register the parameters as **custom dimensions** in GA4 (Admin → Custom definitions) so they
+  - [x] A **GA4 Event** tag with event name `{{Event}}`, sending those parameters, fired by the trigger(s).
+  - [x] Register the parameters as **custom dimensions** in GA4 (Admin → Custom definitions) so they
         show up in reports.
 - [ ] Optional: add a trigger condition `Page Hostname equals cherrios.jalmeida.dev` so copies of the
       site on other domains aren't counted.
-- [ ] **Submit / Publish** the GTM container (nothing is collected until it is published).
+- [x] **Submit / Publish** the GTM container (nothing is collected until it is published).
 
 ## Cloudflare (Workers static assets, free plan)
 
@@ -40,6 +40,10 @@ The site is live at `cherrios.jalmeida.dev` (custom domain set in `wrangler.toml
 
 ## Verify
 
-- [ ] Open the live site with GTM **Preview** (tagassistant.google.com) and click through modes,
+- [ ] (Skipped: Tag Assistant could not connect from the owner's browser; checked with GA4 Realtime instead.) Open the live site with GTM **Preview** (tagassistant.google.com) and click through modes,
       a barrio, a point and the style/era switches; each event should fire.
-- [ ] Check GA4 **Realtime** shows the visit and events (GTM is skipped on `localhost`).
+- [x] Check GA4 **Realtime** shows the visit and events (GTM is skipped on `localhost`).
+
+## Data
+
+- [ ] "Verde" shows "Datos no disponibles" on the live site (Sentinel-2 NDVI): check the next weekly run's log.

@@ -2,15 +2,15 @@
   "entries": [
     {
       "week": "2026-W49",
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "kind": "wildlife",
       "title": "Animales de la semana",
-      "es": "Esta semana la gente reportó 5 animales en Juan José Ríos: 2 insectos y arañas, 2 aves y 1 reptil. 4 más que la semana pasada.",
+      "es": "Esta semana la gente reportó 4 animales en Juan José Ríos: 2 insectos y arañas y 2 aves. 3 más que la semana pasada.",
       "source": "iNaturalist"
     },
     {
       "week": "2026-W49",
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "kind": "weather",
       "title": "El calor de la semana",
       "es": "El día más caliente de la semana fue el miércoles 25 de noviembre, con 33 °C de máxima. Casi igual que la semana pasada.",
@@ -18,7 +18,7 @@
     },
     {
       "week": "2026-W49",
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "kind": "heat",
       "title": "El barrio más caliente",
       "es": "En verano, el suelo de un barrio de Comarca del Oriente llega a 49 °C en promedio. El más fresco de la ciudad se queda en 44 °C.",
@@ -26,10 +26,10 @@
     },
     {
       "week": "2026-W49",
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "kind": "wildlife_top",
       "title": "Los más vistos",
-      "es": "Lo más fotografiado esta semana: Iguana verde, Mariposa diamantina brillante, Zopilote aura.",
+      "es": "Lo más fotografiado esta semana: Mariposa diamantina brillante, Zopilote aura, Stagmomantis montana sinaloae.",
       "source": "iNaturalist"
     },
     {

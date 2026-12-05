@@ -534,10 +534,6 @@
     },
     "series": [
       {
-        "date": "2026-11-13",
-        "tmax": 31.2
-      },
-      {
         "date": "2026-11-14",
         "tmax": 29.8
       },
@@ -626,18 +622,17 @@
       "ins": 1160
     },
     "week": {
-      "from": "2026-11-27",
-      "to": "2026-12-04",
-      "new": 5,
+      "from": "2026-11-28",
+      "to": "2026-12-05",
+      "new": 4,
       "groups": {
-        "rep": 1,
         "ins": 2,
         "ave": 2
       },
       "top": [
-        "Iguana verde",
         "Mariposa diamantina brillante",
-        "Zopilote aura"
+        "Zopilote aura",
+        "Stagmomantis montana sinaloae"
       ],
       "firsts": []
     }

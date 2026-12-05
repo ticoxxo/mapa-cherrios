@@ -17,6 +17,8 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -40,13 +42,31 @@ QA_BAD = (1 << 0) | (1 << 1) | (1 << 2) | (1 << 3) | (1 << 4)
 POWER = "https://power.larc.nasa.gov/api/temporal/daily/point"
 
 
-def _json(url: str, body: dict | None = None) -> dict:
+def _json(url: str, body: dict | None = None, *, retries: int = 5) -> dict:
+    """GET (or POST `body`) a JSON API. Retries brief outages (5xx, 429, network errors) with backoff, like
+    common.fetch(): one 502 from Planetary Computer's STAC or token API used to blank a whole layer for a week."""
     headers = {"User-Agent": UA, "Content-Type": "application/json"}
     if os.environ.get("PC_SDK_SUBSCRIPTION_KEY") and "planetarycomputer" in url:
         headers["Ocp-Apim-Subscription-Key"] = os.environ["PC_SDK_SUBSCRIPTION_KEY"]
-    req = urllib.request.Request(url, data=json.dumps(body).encode() if body else None, headers=headers)
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return json.loads(r.read())
+    data = json.dumps(body).encode() if body else None
+    wait = 5
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, data=data, headers=headers)
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            if e.code != 429 and e.code < 500 or attempt == retries - 1:
+                raise  # a 4xx will not change on retry; out of attempts
+            err = e
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if attempt == retries - 1:
+                raise
+            err = e
+        print(f"  ! {urllib.parse.urlsplit(url).path}: attempt {attempt + 1} failed ({err}); retrying in {wait}s")
+        time.sleep(wait)
+        wait *= 2
+    raise AssertionError("unreachable")
 
 
 def _scenes() -> list[dict]:

@@ -46,4 +46,5 @@ The site is live at `cherrios.jalmeida.dev` (custom domain set in `wrangler.toml
 
 ## Data
 
-- [ ] "Verde" shows "Datos no disponibles" on the live site (Sentinel-2 NDVI): check the next weekly run's log.
+- [ ] "Verde" showed "Datos no disponibles": one HTTP 502 from Planetary Computer in the 2026-12-04 run, and
+      `heat._json` did not retry. Retries added; confirm Verde is back after the next run.

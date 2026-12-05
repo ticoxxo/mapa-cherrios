@@ -157,7 +157,8 @@ Follow the existing pattern (Fauna / Calor / Verde / Chamba are good templates):
 - **Mode bar on phones**: 9 modes don't fit 375 px, so under 760 px the belt scrolls sideways (fixed 46 px buttons,
   `ModeBar` scrolls the active one into view). Check a new mode's label at 8.5–10 px in all three skins.
 - **Planetary Computer SAS tokens** are per collection: `/api/sas/v1/token/landsat-c2-l2`, `sentinel-2-l2a`,
-  `esa-worldcover`.
+  `esa-worldcover`. Call its STAC / token APIs through `heat._json` (retries 5xx / 429 with backoff): one
+  unretried 502 once blanked Verde for a week.
 - **Standalone SVGs must be valid XML** (e.g. no duplicate `stroke-width`) or `addImage` silently fails —
   use the `ow()` helper pattern and keep `onerror` handlers.
 - **MapLibre markers set inline opacity**: hide them with a class (`display:none` / child opacity), not

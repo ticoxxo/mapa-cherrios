@@ -68,8 +68,9 @@ export function YearPicker({ index, year, current: cur, setYear }: { index: Year
       <div className="skin-toggle year-toggle" role="group" aria-label="Año del mapa">
         <button className="year-step" aria-label={prevY != null ? `Año anterior con datos (${prevY})` : 'No hay años anteriores'} disabled={prevY == null} onClick={() => prevY != null && go(prevY)}>◀</button>
         <button className={`year-now${open ? ' on' : ''}`} aria-haspopup="dialog" aria-expanded={open}
-          aria-label={`Año del mapa: ${year}${year === current ? ' (hoy)' : ''}. Cambiar de año`} onClick={() => setOpen(!open)}>
-          {year}{year === current && <span className="year-today"> hoy</span>} <span aria-hidden="true">▾</span>
+          aria-label={`Año del mapa: ${year === current ? `hoy (${year})` : year}. Cambiar de año`}
+          title={year === current ? String(year) : undefined} onClick={() => setOpen(!open)}>
+          {year === current ? 'Hoy' : year} <span aria-hidden="true">▾</span>
         </button>
         <button className="year-step" aria-label={nextY != null ? `Año siguiente con datos (${nextY})` : 'No hay años siguientes'} disabled={nextY == null} onClick={() => nextY != null && go(nextY)}>▶</button>
       </div>
@@ -96,10 +97,10 @@ export function YearPicker({ index, year, current: cur, setYear }: { index: Year
                     {ys.map(y => (
                       <button key={y.year} className={`year-opt has${y.year === year ? ' on' : ''}`}
                         aria-current={y.year === year ? 'true' : undefined}
-                        aria-label={`${y.year}${yearLabel(y) ? `, ${yearLabel(y)}` : ''}${y.hitos ? ', con hechos de historia' : ''}`}
-                        title={[yearLabel(y), y.hitos ? 'hechos de historia' : ''].filter(Boolean).join(' · ')}
+                        aria-label={`${y.year === current ? `Hoy (${y.year})` : y.year}${y.year !== current && yearLabel(y) ? `, ${yearLabel(y)}` : ''}${y.hitos ? ', con hechos de historia' : ''}`}
+                        title={[y.year === current ? String(y.year) : yearLabel(y), y.hitos ? 'hechos de historia' : ''].filter(Boolean).join(' · ')}
                         onClick={() => go(y.year)}>
-                        {y.year}
+                        {y.year === current ? 'Hoy' : y.year}
                         {y.census && !y.rejected && <span className="year-mark census" aria-hidden="true" />}
                         {y.hitos > 0 && <span className="year-mark hito" aria-hidden="true">★</span>}
                       </button>

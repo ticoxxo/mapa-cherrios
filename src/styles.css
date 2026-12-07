@@ -854,7 +854,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .year-toggle .year-step { padding: 4px 7px; font-size: 11px; }
 .year-toggle .year-step:disabled { opacity: .35; cursor: default; }
 .year-toggle .year-now { min-width: 64px; font-variant-numeric: tabular-nums; }
-.year-today { font-weight: 500; font-size: .85em; opacity: .8; }
 .year-pop {
   position: absolute; top: calc(100% + 8px); right: 0; z-index: 30; width: 340px; max-width: calc(100vw - 32px);
   color: var(--ink); text-shadow: none;
@@ -884,7 +883,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 760px) {
   .year-toggle .year-step { padding: 3px 5px; }
   .year-toggle .year-now { min-width: 0; }
-  .year-today { display: none; }
   .year-pop { position: fixed; top: 64px; left: 16px; right: 16px; width: auto; max-width: none; }
 }
 [data-skin='sencillo'] .year-opt { border-color: var(--linea); background: #fff; }

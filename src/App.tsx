@@ -183,7 +183,7 @@ function Game({ data, year, setYear, mode, setMode }: { data: CoreData; year: nu
         <div className="mode-banner card era-banner" role="status">
           <strong>{t(`m_${mode}`)}</strong> — {mode === 'people' ? `No hay censo de ${data.year} en el mapa.` : `Sin datos de ${data.year}.`}{' '}
           {near != null && (
-            <button className="era-jump" onClick={() => goYear(near)} disabled={switching}>Ver {near >= current ? `${near} (hoy)` : near}</button>
+            <button className="era-jump" onClick={() => goYear(near)} disabled={switching}>{near >= current ? 'Ver hoy' : `Ver ${near}`}</button>
           )}
         </div>
       )}

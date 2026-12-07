@@ -1,6 +1,46 @@
 {
   "entries": [
     {
+      "week": "2026-W50",
+      "date": "2026-12-07",
+      "kind": "wildlife",
+      "title": "Animales de la semana",
+      "es": "Esta semana la gente reportó 3 animales en Juan José Ríos: 2 aves y 1 insecto o araña. 1 menos que la semana pasada.",
+      "source": "iNaturalist"
+    },
+    {
+      "week": "2026-W50",
+      "date": "2026-12-07",
+      "kind": "green_year",
+      "title": "¿Qué tan verde está la ciudad?",
+      "es": "La ciudad está igual de verde que en estas mismas fechas del año pasado. Donde más bajó: Comarca del Oriente (-4%). Donde más subió: Bachoco (+5%).",
+      "source": "Satélites Sentinel-2 (Copernicus)"
+    },
+    {
+      "week": "2026-W50",
+      "date": "2026-12-07",
+      "kind": "weather",
+      "title": "El calor de la semana",
+      "es": "El día más caliente de la semana fue el miércoles 25 de noviembre, con 33 °C de máxima. Casi igual que la semana pasada.",
+      "source": "NASA POWER (temperatura del aire, toda la ciudad)"
+    },
+    {
+      "week": "2026-W50",
+      "date": "2026-12-07",
+      "kind": "heat",
+      "title": "El barrio más caliente",
+      "es": "En verano, el suelo de un barrio de Comarca del Oriente llega a 49 °C en promedio. El más fresco de la ciudad se queda en 44 °C.",
+      "source": "Satélites Landsat, veranos 2023–2025"
+    },
+    {
+      "week": "2026-W50",
+      "date": "2026-12-07",
+      "kind": "wildlife_top",
+      "title": "Los más vistos",
+      "es": "Lo más fotografiado esta semana: Zopilote aura, Stagmomantis montana sinaloae, Pelícano café.",
+      "source": "iNaturalist"
+    },
+    {
       "week": "2026-W49",
       "date": "2026-12-05",
       "kind": "wildlife",

@@ -1,6 +1,38 @@
 {
   "entries": [
     {
+      "week": "2026-W51",
+      "date": "2026-12-14",
+      "kind": "wildlife",
+      "title": "Animales de la semana",
+      "es": "Esta semana la gente reportó 1 animal en Juan José Ríos: 1 insecto o araña. 2 menos que la semana pasada.",
+      "source": "iNaturalist"
+    },
+    {
+      "week": "2026-W51",
+      "date": "2026-12-14",
+      "kind": "weather",
+      "title": "El calor de la semana",
+      "es": "El día más caliente de la semana fue el jueves 10 de diciembre, con 32 °C de máxima. 1 °C menos que la semana pasada.",
+      "source": "NASA POWER (temperatura del aire, toda la ciudad)"
+    },
+    {
+      "week": "2026-W51",
+      "date": "2026-12-14",
+      "kind": "heat",
+      "title": "El barrio más caliente",
+      "es": "En verano, el suelo de un barrio de Comarca del Oriente llega a 49 °C en promedio. El más fresco de la ciudad se queda en 44 °C.",
+      "source": "Satélites Landsat, veranos 2023–2025"
+    },
+    {
+      "week": "2026-W51",
+      "date": "2026-12-14",
+      "kind": "wildlife_top",
+      "title": "Los más vistos",
+      "es": "Lo más fotografiado esta semana: Golondrina de Borde Dorado Americana.",
+      "source": "iNaturalist"
+    },
+    {
       "week": "2026-W50",
       "date": "2026-12-07",
       "kind": "wildlife",

@@ -525,45 +525,17 @@
   "green": null,
   "weather": {
     "latest": {
-      "date": "2026-12-11",
-      "tmax": 29.1
+      "date": "2026-12-18",
+      "tmax": 30.0
     },
     "week_max": {
-      "date": "2026-12-10",
-      "tmax": 31.6
+      "date": "2026-12-17",
+      "tmax": 30.5
     },
     "series": [
       {
-        "date": "2026-11-23",
-        "tmax": 30.2
-      },
-      {
-        "date": "2026-11-24",
-        "tmax": 30.9
-      },
-      {
-        "date": "2026-11-25",
-        "tmax": 32.7
-      },
-      {
-        "date": "2026-11-26",
-        "tmax": 31.2
-      },
-      {
-        "date": "2026-11-27",
-        "tmax": 30.6
-      },
-      {
-        "date": "2026-11-28",
-        "tmax": 31.6
-      },
-      {
-        "date": "2026-11-29",
-        "tmax": 31.5
-      },
-      {
         "date": "2026-11-30",
-        "tmax": 31.2
+        "tmax": 32.5
       },
       {
         "date": "2026-12-01",
@@ -608,32 +580,60 @@
       {
         "date": "2026-12-11",
         "tmax": 29.1
+      },
+      {
+        "date": "2026-12-12",
+        "tmax": 29.3
+      },
+      {
+        "date": "2026-12-13",
+        "tmax": 28.0
+      },
+      {
+        "date": "2026-12-14",
+        "tmax": 26.9
+      },
+      {
+        "date": "2026-12-15",
+        "tmax": 29.1
+      },
+      {
+        "date": "2026-12-16",
+        "tmax": 29.7
+      },
+      {
+        "date": "2026-12-17",
+        "tmax": 30.5
+      },
+      {
+        "date": "2026-12-18",
+        "tmax": 30.0
       }
     ]
   },
   "wildlife": {
-    "total": 5216,
-    "excluded_unlicensed": 3193,
+    "total": 5217,
+    "excluded_unlicensed": 3194,
     "obscured": 242,
-    "placed": 4974,
+    "placed": 4975,
     "in_ageb": 26,
     "species": 812,
     "groups": {
-      "ave": 3238,
+      "ave": 3239,
       "mam": 126,
       "otr": 318,
       "rep": 373,
       "ins": 1161
     },
     "week": {
-      "from": "2026-12-07",
-      "to": "2026-12-14",
+      "from": "2026-12-14",
+      "to": "2026-12-21",
       "new": 1,
       "groups": {
-        "ins": 1
+        "ave": 1
       },
       "top": [
-        "Golondrina de Borde Dorado Americana"
+        "Pelícano café"
       ],
       "firsts": []
     }

@@ -1,6 +1,38 @@
 {
   "entries": [
     {
+      "week": "2026-W53",
+      "date": "2026-12-28",
+      "kind": "wildlife",
+      "title": "Animales de la semana",
+      "es": "Esta semana la gente reportó 6 animales en Juan José Ríos: 4 aves, 1 insecto o araña y 1 reptil. 5 más que la semana pasada.",
+      "source": "iNaturalist"
+    },
+    {
+      "week": "2026-W53",
+      "date": "2026-12-28",
+      "kind": "weather",
+      "title": "El calor de la semana",
+      "es": "El día más caliente de la semana fue el sábado 19 de diciembre, con 30 °C de máxima. Casi igual que la semana pasada.",
+      "source": "NASA POWER (temperatura del aire, toda la ciudad)"
+    },
+    {
+      "week": "2026-W53",
+      "date": "2026-12-28",
+      "kind": "heat",
+      "title": "El barrio más caliente",
+      "es": "En verano, el suelo de un barrio de Comarca del Oriente llega a 49 °C en promedio. El más fresco de la ciudad se queda en 44 °C.",
+      "source": "Satélites Landsat, veranos 2023–2025"
+    },
+    {
+      "week": "2026-W53",
+      "date": "2026-12-28",
+      "kind": "wildlife_top",
+      "title": "Los más vistos",
+      "es": "Lo más fotografiado esta semana: Cometa gigante Común, Colibrí pico ancho norteño, Bienteveo Común.",
+      "source": "iNaturalist"
+    },
+    {
       "week": "2026-W52",
       "date": "2026-12-21",
       "kind": "wildlife",

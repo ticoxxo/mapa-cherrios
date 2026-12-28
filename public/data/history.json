@@ -112,6 +112,26 @@
       "water_snapshot": "2025-06",
       "water_hm3": 5.7,
       "campo_year": 2025
+    },
+    {
+      "week": "2026-W53",
+      "date": "2026-12-28",
+      "wildlife_total": 5230,
+      "wildlife_new": 6,
+      "wildlife_groups": {
+        "ins": 1,
+        "ave": 4,
+        "rep": 1
+      },
+      "tmax_week": 30.2,
+      "tmax_week_date": "2026-12-19",
+      "work_edition": "2026-11",
+      "work_total": 1756,
+      "drought_level": 0,
+      "drought_date": "2026-12-15",
+      "water_snapshot": "2025-06",
+      "water_hm3": 5.7,
+      "campo_year": 2025
     }
   ]
 }
